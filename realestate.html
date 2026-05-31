@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate — 956MARS Group LLC</title>
+  <!-- Open Graph / Facebook / Discord -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://956mars.com/">
+  <meta property="og:title" content="956 MARS">
+  <meta property="og:description" content="956 MARS Official Website">
+  <meta property="og:image" content="https://res.cloudinary.com/dgjpxvdr5/image/upload/v1779323010/956MAINLOGO_bpdy2f.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta name="twitter:url" content="https://956mars.com/">
+  <meta name="twitter:title" content="956 MARS">
+  <meta name="twitter:description" content="956 MARS Official Website">
+  <meta name="twitter:image" content="https://res.cloudinary.com/dgjpxvdr5/image/upload/v1779323010/956MAINLOGO_bpdy2f.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:            #080910;
+  --bg2:           #0D0E14;
+  --bg3:           #12141C;
+  --surface:       #0F1018;
+  --surface2:      #161820;
+  --border:        rgba(255,255,255,.055);
+  --border-md:     rgba(255,255,255,.09);
+  --border-strong: rgba(255,255,255,.16);
+  --ink:           #F0EEF8;
+  --ink-muted:     rgba(240,238,248,.92);
+  --ink-dim:       rgba(240,238,248,.72);
+  --ember:         #FF4E1A;
+  --ember-glow:    rgba(255,78,26,.22);
+  --ember-light:   rgba(255,78,26,.08);
+  --gold:          #E8A020;
+  --plasma:        #3A80FF;
+  --grid-line:     rgba(255,255,255,.032);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; overflow-x: hidden; line-height: 1.6; }
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 56px;
+  background: rgba(8,9,16,.88); backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.1rem; letter-spacing: .06em; color: var(--ink); text-decoration: none; }
+.nav-logo span { background: linear-gradient(115deg, var(--ember), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-family: 'Space Mono', monospace; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(240,238,248,.82); text-decoration: none; transition: color .25s; }
+.nav-links a:hover, .nav-links a.active { color: var(--ember); }
+.nav-cta { background: linear-gradient(135deg, var(--ember), #FF6A3A) !important; color: #fff !important; padding: 9px 22px; border-radius: 3px; font-family: 'Orbitron', monospace; font-size: .56rem !important; letter-spacing: .15em !important; transition: box-shadow .3s, transform .2s; }
+.nav-cta:hover { box-shadow: 0 4px 24px var(--ember-glow); transform: translateY(-1px); }
+
+/* ── TICKER ── */
+.ticker-bar { position: relative; z-index: 10; margin-top: 65px; background: var(--bg3); height: 38px; overflow: hidden; border-bottom: 1px solid var(--border); }
+.ticker { display: flex; gap: 32px; animation: tickerScroll 32s linear infinite; white-space: nowrap; height: 100%; align-items: center; }
+@keyframes tickerScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item { display: flex; align-items: center; gap: 10px; font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: .16em; color: rgba(240,238,248,.55); text-transform: uppercase; }
+.ticker-sep { color: var(--ember); opacity: .7; }
+.ticker-val { color: rgba(232,160,32,.7); }
+
+/* ══════════════════════
+   HERO
+══════════════════════ */
+.hero-wrap { position: relative; z-index: 10; background: var(--bg); overflow: hidden; min-height: calc(100vh - 103px); display: flex; align-items: center; }
+
+.hero-grid-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero-grid-bg::before { content: ''; position: absolute; inset: -10%; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 60px 60px; }
+.hero-grid-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 50% 50%, transparent 10%, rgba(8,9,16,.6) 70%, var(--bg) 100%); }
+
+.hero-scanline { position: absolute; left: 0; width: 160px; height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(255,78,26,.5) 20%, rgba(255,78,26,1) 50%, rgba(255,78,26,.5) 80%, transparent 100%); filter: blur(0.6px); pointer-events: none; transform: translateX(-160px); }
+.hero-scanline:nth-child(1) { top: 22%;  animation: beamH 4.5s cubic-bezier(.4,0,.6,1) 0s   infinite; }
+.hero-scanline:nth-child(2) { top: 44%;  animation: beamH 4.5s cubic-bezier(.4,0,.6,1) 1.4s  infinite; }
+.hero-scanline:nth-child(3) { top: 66%;  animation: beamH 4.5s cubic-bezier(.4,0,.6,1) 2.8s  infinite; }
+.hero-scanline:nth-child(4) { top: 82%;  animation: beamH 4.5s cubic-bezier(.4,0,.6,1) 0.7s  infinite; }
+@keyframes beamH { 0%{transform:translateX(-160px);opacity:0} 5%{opacity:1} 95%{opacity:1} 100%{transform:translateX(calc(100vw + 160px));opacity:0} }
+
+.hero-vline { position: absolute; top: 0; height: 120px; width: 1px; background: linear-gradient(180deg, transparent 0%, rgba(232,160,32,.5) 20%, rgba(232,160,32,1) 50%, rgba(232,160,32,.5) 80%, transparent 100%); filter: blur(0.6px); pointer-events: none; transform: translateY(-120px); }
+.hero-vline:nth-child(5) { left: 30%; animation: beamV 5s cubic-bezier(.4,0,.6,1) 0.5s infinite; }
+.hero-vline:nth-child(6) { left: 60%; animation: beamV 5s cubic-bezier(.4,0,.6,1) 2.2s infinite; }
+.hero-vline:nth-child(7) { left: 78%; animation: beamV 5s cubic-bezier(.4,0,.6,1) 3.8s infinite; }
+@keyframes beamV { 0%{transform:translateY(-120px);opacity:0} 5%{opacity:1} 95%{opacity:1} 100%{transform:translateY(calc(100vh + 120px));opacity:0} }
+
+.hero-glow { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(80px); }
+.hero-glow-1 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(255,78,26,.08) 0%, transparent 70%); top: -150px; left: -100px; animation: blobDrift 12s ease-in-out infinite alternate; }
+.hero-glow-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(232,160,32,.06) 0%, transparent 70%); bottom: -50px; right: 50px; animation: blobDrift 15s ease-in-out 3s infinite alternate-reverse; }
+@keyframes blobDrift { from{transform:translate(0,0) scale(1)} to{transform:translate(40px,30px) scale(1.1)} }
+
+.hero-inner { position: relative; z-index: 2; max-width: 1300px; margin: 0 auto; width: 100%; padding: 80px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+/* ── HERO LOGO BADGE ── */
+.hero-logo-badge {
+  display: inline-flex; align-items: center; gap: 0;
+  margin-bottom: 22px;
+  opacity: 0; animation: fadeUp .7s ease forwards .08s;
+  position: relative;
+}
+.hlb-logo-wrap {
+  position: relative; width: 72px; height: 72px; flex-shrink: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255,78,26,.22) 0%, rgba(8,9,16,.9) 80%);
+  border: 1px solid rgba(255,78,26,.3);
+  border-right: none;
+  border-radius: 5px 0 0 5px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  padding: 0;
+}
+.hlb-logo-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 120% 120% at 50% 0%, rgba(255,78,26,.22) 0%, transparent 70%);
+}
+.hlb-logo-wrap::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,78,26,.8), transparent);
+}
+.hlb-logo-img {
+  width: 68px; height: 68px; object-fit: contain; position: relative; z-index: 1;
+  filter: drop-shadow(0 0 6px rgba(255,78,26,.5));
+  animation: hlbSpin 20s linear infinite;
+      border-radius: 8px;
+}
+@keyframes hlbSpin { from{filter:drop-shadow(0 0 6px rgba(255,78,26,.5))} 50%{filter:drop-shadow(0 0 10px rgba(232,160,32,.7))} to{filter:drop-shadow(0 0 6px rgba(255,78,26,.5))} }
+.hlb-divider {
+  width: 1px; height: 72px; flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(255,78,26,.1) 0%, rgba(255,78,26,.5) 50%, rgba(255,78,26,.1) 100%);
+}
+.hlb-text {
+  background: rgba(255,255,255,.032);
+  border: 1px solid rgba(255,78,26,.18);
+  border-left: none;
+  border-radius: 0 5px 5px 0;
+  padding: 0 20px; height: 72px;
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  position: relative; overflow: hidden;
+}
+.hlb-text::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(255,78,26,.5), rgba(232,160,32,.4), transparent);
+}
+.hlb-super {
+  font-family: 'Space Mono', monospace; font-size: .5rem;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(255,78,26,.75);
+}
+.hlb-name {
+  font-family: 'Orbitron', monospace; font-weight: 900;
+  font-size: .88rem; letter-spacing: .06em;
+  background: linear-gradient(115deg, var(--ink) 0%, rgba(240,238,248,.7) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  white-space: nowrap;
+}
+.hlb-sub {
+  font-family: 'Space Mono', monospace; font-size: .48rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(240,238,248,.35);
+}
+/* corner accent */
+.hlb-corner {
+  position: absolute; bottom: 0; right: 0;
+  width: 12px; height: 12px;
+  border-bottom: 1.5px solid rgba(255,78,26,.4);
+  border-right: 1.5px solid rgba(255,78,26,.4);
+  border-radius: 0 0 4px 0;
+  pointer-events: none;
+}
+
+/* keep eyebrow dot for other uses */
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Mono', monospace; font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--ember); margin-bottom: 20px; opacity: 0; animation: fadeUp .7s ease forwards .1s; }
+.eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 8px 2px var(--ember-glow); animation: pulse 1.8s ease-in-out infinite; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.2;transform:scale(.4)} }
+
+.hero-title { font-family: 'Orbitron', monospace; font-weight: 900; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: .96; letter-spacing: -.02em; color: var(--ink); opacity: 0; animation: fadeUp .7s ease forwards .22s; }
+.hero-title .accent { background: linear-gradient(115deg, var(--ember) 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-divider { width: 56px; height: 2px; margin: 28px 0; background: linear-gradient(90deg, var(--ember), var(--gold), transparent); opacity: 0; animation: fadeUp .7s ease forwards .38s; }
+.hero-desc { font-size: 1rem; line-height: 1.82; color: var(--ink-muted); font-weight: 300; max-width: 480px; opacity: 0; animation: fadeUp .7s ease forwards .5s; }
+.hero-desc strong { color: var(--ink); font-weight: 600; }
+
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 26px; opacity: 0; animation: fadeUp .7s ease forwards .62s; }
+.chip { padding: 5px 14px; border: 1px solid var(--border-md); border-radius: 3px; font-family: 'Orbitron', monospace; font-size: .52rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); background: rgba(255,255,255,.03); transition: all .25s; cursor: default; }
+.chip:hover { border-color: var(--ember); color: var(--ember); background: var(--ember-light); }
+
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; opacity: 0; animation: fadeUp .7s ease forwards .74s; }
+.btn-main { background: linear-gradient(135deg, var(--ember), #FF6A3A); color: #fff; font-family: 'Orbitron', monospace; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; padding: 13px 26px; border-radius: 3px; text-decoration: none; transition: box-shadow .3s, transform .2s; box-shadow: 0 0 0 0 var(--ember-glow); }
+.btn-main:hover { box-shadow: 0 6px 28px var(--ember-glow), 0 0 40px rgba(255,78,26,.15); transform: translateY(-2px); }
+.btn-outline { background: transparent; border: 1.5px solid var(--border-strong); color: var(--ink-muted); font-family: 'Orbitron', monospace; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; padding: 13px 26px; border-radius: 3px; text-decoration: none; transition: all .25s; }
+.btn-outline:hover { border-color: var(--ember); color: var(--ember); background: var(--ember-light); }
+
+/* Hero right — Bento Grid */
+.hero-bento { opacity: 0; animation: fadeUp .9s ease forwards .4s; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 220px 140px 170px; gap: 10px; }
+.bento-cell { border-radius: 8px; overflow: hidden; position: relative; border: 1px solid var(--border-md); }
+.bento-cell img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; filter: brightness(.82) saturate(1.1); }
+.bento-cell:hover img { transform: scale(1.06); filter: brightness(1) saturate(1.2); }
+.bento-cell-tall { grid-row: span 2; }
+.bento-cell-wide { grid-column: span 2; }
+.bento-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; background: linear-gradient(to top, rgba(8,9,16,.85) 0%, transparent 100%); font-family: 'Space Mono', monospace; font-size: .46rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(240,238,248,.75); pointer-events: none; }
+.bento-badge { position: absolute; top: 10px; right: 10px; background: rgba(255,78,26,.9); border-radius: 2px; padding: 3px 9px; font-family: 'Orbitron', monospace; font-size: .42rem; letter-spacing: .12em; color: #fff; font-weight: 700; }
+
+/* Hero right — Process visual (kept for reference, replaced in HTML) */
+.hero-process { opacity: 0; animation: fadeUp .9s ease forwards .4s; display: flex; flex-direction: column; gap: 0; }
+.process-step { display: flex; gap: 20px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--border); position: relative; cursor: default; }
+.process-step:last-child { border-bottom: none; }
+.process-step:hover .ps-icon { border-color: var(--ember); background: var(--ember-light); }
+.process-step:hover .ps-icon svg { stroke: var(--ember); }
+.process-num { font-family: 'Orbitron', monospace; font-size: .52rem; font-weight: 700; color: rgba(255,78,26,.3); letter-spacing: .12em; min-width: 24px; padding-top: 14px; }
+.ps-icon { width: 44px; height: 44px; border: 1px solid var(--border-md); border-radius: 5px; background: var(--surface2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .3s; }
+.ps-icon svg { width: 20px; height: 20px; stroke: var(--ink-dim); fill: none; stroke-width: 1.5; transition: stroke .3s; }
+.ps-content { flex: 1; }
+.ps-title { font-family: 'Orbitron', monospace; font-size: .72rem; font-weight: 700; color: var(--ink); letter-spacing: .04em; margin-bottom: 4px; }
+.ps-desc { font-size: .82rem; color: var(--ink-dim); line-height: 1.6; }
+
+/* Stats row */
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin: 0; }
+.stat-cell { background: var(--surface); padding: 20px 16px; text-align: center; transition: background .25s; cursor: default; }
+.stat-cell:hover { background: var(--ember-light); }
+.stat-num { display: block; font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.4rem; background: linear-gradient(115deg, var(--ember), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+.stat-lbl { display: block; font-family: 'Space Mono', monospace; font-size: .46rem; letter-spacing: .14em; color: rgba(240,238,248,.78); text-transform: uppercase; margin-top: 5px; }
+
+/* ══════════════════════
+   SECTION COMMON
+══════════════════════ */
+.section-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: .28em; text-transform: uppercase; color: var(--ember); margin-bottom: 14px; }
+.section-title { font-family: 'Orbitron', monospace; font-weight: 900; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); margin-bottom: 16px; }
+.section-title span { background: linear-gradient(115deg, var(--ember), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.section-sub { font-size: .92rem; line-height: 1.8; color: var(--ink-muted); font-weight: 300; max-width: 640px; margin-bottom: 56px; }
+.stripe { position: relative; z-index: 10; height: 2px; background: linear-gradient(90deg, var(--ember) 0%, var(--gold) 40%, transparent 100%); opacity: .2; }
+
+/* ══════════════════════════════════
+   PHILOSOPHY STRIP
+══════════════════════════════════ */
+.philosophy-wrap { position: relative; z-index: 10; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; }
+.philosophy-inner { max-width: 1300px; margin: 0 auto; padding: 80px 56px; }
+.philosophy-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; margin-top: 48px; }
+.philo-card { background: var(--surface); padding: 36px 32px; position: relative; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease, background .3s; }
+.philo-card.visible { opacity: 1; transform: translateY(0); }
+.philo-card:hover { background: var(--surface2); }
+.philo-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--ember), var(--gold)); opacity: 0; transition: opacity .3s; }
+.philo-card:hover::before { opacity: 1; }
+.philo-step { font-family: 'Orbitron', monospace; font-size: 2.5rem; font-weight: 900; background: linear-gradient(115deg, var(--ember), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 16px; opacity: .55; }
+.philo-icon { width: 40px; height: 40px; border: 1px solid var(--border-md); border-radius: 4px; background: var(--bg); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.philo-icon svg { width: 20px; height: 20px; stroke: var(--ember); fill: none; stroke-width: 1.5; }
+.philo-title { font-family: 'Orbitron', monospace; font-size: .82rem; font-weight: 700; color: var(--ink); letter-spacing: .04em; margin-bottom: 10px; }
+.philo-text { font-size: .875rem; line-height: 1.74; color: var(--ink-muted); }
+
+/* Arrow connector between cards */
+.philo-arrow { display: flex; align-items: center; justify-content: center; background: var(--bg3); padding: 0 12px; }
+.philo-arrow svg { width: 18px; height: 18px; stroke: rgba(255,78,26,.3); fill: none; stroke-width: 2; }
+
+/* ══════════════════════════════════
+   PROPERTIES SECTION
+══════════════════════════════════ */
+.properties-wrap { position: relative; z-index: 10; background: var(--bg); padding: 96px 0; }
+.properties-inner { max-width: 1300px; margin: 0 auto; padding: 0 56px; }
+
+.prop-filter-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 48px; flex-wrap: wrap; }
+.filter-btn { padding: 7px 18px; border: 1px solid var(--border-md); border-radius: 3px; background: transparent; color: var(--ink-dim); font-family: 'Space Mono', monospace; font-size: .54rem; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: all .22s; }
+.filter-btn:hover, .filter-btn.active { border-color: var(--ember); color: var(--ember); background: var(--ember-light); }
+.filter-sep { width: 1px; height: 22px; background: var(--border); }
+
+/* ── PROPERTY CARD ── */
+.property-card {
+  background: var(--bg2); border: 1px solid var(--border-md); border-radius: 6px;
+  overflow: hidden; margin-bottom: 40px;
+  opacity: 0; transform: translateY(32px);
+  transition: opacity .6s ease, transform .6s ease, box-shadow .3s, border-color .3s;
+  position: relative;
+}
+.property-card.visible { opacity: 1; transform: translateY(0); }
+.property-card:hover { border-color: rgba(255,78,26,.2); box-shadow: 0 24px 64px rgba(0,0,0,.5), 0 0 0 1px rgba(255,78,26,.08); }
+.property-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--ember), var(--gold)); z-index: 2; }
+
+.card-layout { display: grid; grid-template-columns: 520px 1fr; align-items: stretch; }
+.card-layout.reverse { grid-template-columns: 1fr 520px; }
+.card-layout.reverse .card-gallery { order: 2; }
+.card-layout.reverse .card-info { order: 1; }
+
+/* Gallery pane */
+.card-gallery { position: relative; min-height: 440px; height: 100%; overflow: hidden; }
+.gallery-slides { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gallery-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .55s ease, transform .55s ease; transform: scale(1.04); }
+.gallery-slide.active { opacity: 1; transform: scale(1); }
+.gallery-slide-bg {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+/* Unique gradient per card — applied via data attr or JS */
+.gallery-slide-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.gallery-placeholder-label { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.6rem; letter-spacing: .06em; position: relative; z-index: 1; text-align: center; line-height: 1.2; }
+
+.gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent 60%, rgba(8,9,16,.5) 100%); pointer-events: none; }
+.card-layout.reverse .gallery-overlay { background: linear-gradient(to left, transparent 60%, rgba(8,9,16,.5) 100%); }
+
+/* Gallery nav */
+.gallery-nav { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; align-items: center; }
+.gallery-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.22); border: none; cursor: pointer; transition: all .25s; padding: 0; }
+.gallery-dot.active { background: var(--ember); box-shadow: 0 0 8px var(--ember-glow); transform: scale(1.3); }
+
+.gallery-prev, .gallery-next {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(8,9,16,.7); border: 1px solid var(--border-md);
+  color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .25s; backdrop-filter: blur(8px);
+}
+.gallery-prev { left: 12px; }
+.gallery-next { right: 12px; }
+.gallery-prev:hover, .gallery-next:hover { background: var(--ember); border-color: var(--ember); }
+.gallery-prev svg, .gallery-next svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.gallery-count { position: absolute; top: 14px; right: 14px; z-index: 10; font-family: 'Space Mono', monospace; font-size: .52rem; letter-spacing: .14em; color: rgba(255,255,255,.6); background: rgba(8,9,16,.65); border: 1px solid var(--border); border-radius: 2px; padding: 4px 10px; backdrop-filter: blur(8px); }
+
+/* Status badges */
+.prop-status { position: absolute; top: 14px; left: 14px; z-index: 10; padding: 5px 13px; border-radius: 2px; font-family: 'Orbitron', monospace; font-size: .5rem; letter-spacing: .18em; font-weight: 700; text-transform: uppercase; }
+.status-available { background: rgba(34,197,94,.15); border: 1px solid rgba(34,197,94,.3); color: #4ADE80; }
+.status-sold { background: rgba(255,78,26,.12); border: 1px solid rgba(255,78,26,.25); color: var(--ember); }
+.status-coming { background: rgba(232,160,32,.12); border: 1px solid rgba(232,160,32,.25); color: var(--gold); }
+.status-development { background: rgba(58,128,255,.12); border: 1px solid rgba(58,128,255,.25); color: #60A5FA; }
+
+/* Info pane */
+.card-info { padding: 40px 44px; display: flex; flex-direction: column; justify-content: center; }
+.card-tag { font-family: 'Space Mono', monospace; font-size: .52rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ember); margin-bottom: 8px; }
+.card-name { font-family: 'Orbitron', monospace; font-weight: 900; font-size: clamp(1.1rem, 2vw, 1.6rem); color: var(--ink); letter-spacing: .02em; line-height: 1.15; margin-bottom: 10px; }
+.card-address { display: flex; align-items: center; gap: 7px; font-family: 'Space Mono', monospace; font-size: .58rem; color: var(--ink-dim); letter-spacing: .1em; margin-bottom: 20px; }
+.card-address svg { width: 13px; height: 13px; stroke: var(--ember); fill: none; stroke-width: 2; flex-shrink: 0; }
+.card-divider { width: 40px; height: 1px; background: linear-gradient(90deg, var(--ember), transparent); margin: 18px 0; }
+.card-desc { font-size: .9rem; line-height: 1.78; color: var(--ink-muted); font-weight: 300; margin-bottom: 24px; }
+
+/* Spec grid */
+.spec-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 24px; }
+.spec-cell { background: var(--surface); padding: 12px 14px; }
+.spec-label { font-family: 'Space Mono', monospace; font-size: .48rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 3px; }
+.spec-value { font-family: 'Orbitron', monospace; font-size: .72rem; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+
+/* Price & CTA */
+.card-price-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.card-price { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.4rem; background: linear-gradient(115deg, var(--ember), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: .01em; }
+.card-price-sub { font-family: 'Space Mono', monospace; font-size: .5rem; color: var(--ink-dim); letter-spacing: .12em; margin-top: 2px; text-transform: uppercase; }
+.card-btns { display: flex; gap: 10px; }
+.btn-card-primary { background: linear-gradient(135deg, var(--ember), #FF6A3A); color: #fff; font-family: 'Orbitron', monospace; font-size: .54rem; letter-spacing: .12em; text-transform: uppercase; padding: 10px 20px; border-radius: 3px; text-decoration: none; transition: all .25s; border: none; cursor: pointer; }
+.btn-card-primary:hover { box-shadow: 0 4px 20px var(--ember-glow); transform: translateY(-1px); }
+.btn-card-ghost { background: transparent; border: 1px solid var(--border-strong); color: var(--ink-dim); font-family: 'Orbitron', monospace; font-size: .54rem; letter-spacing: .12em; text-transform: uppercase; padding: 10px 20px; border-radius: 3px; text-decoration: none; transition: all .25s; cursor: pointer; }
+.btn-card-ghost:hover { border-color: var(--ember); color: var(--ember); background: var(--ember-light); }
+
+/* Build stages badge */
+.build-stages { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.stage-chip { display: flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 2px; border: 1px solid var(--border); background: rgba(255,255,255,.02); font-family: 'Space Mono', monospace; font-size: .48rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); }
+.stage-chip.done { border-color: rgba(74,222,128,.25); color: #4ADE80; background: rgba(34,197,94,.05); }
+.stage-chip.active-stage { border-color: rgba(232,160,32,.3); color: var(--gold); background: rgba(232,160,32,.06); }
+.stage-chip svg { width: 9px; height: 9px; stroke: currentColor; fill: none; stroke-width: 2.5; flex-shrink: 0; }
+
+/* ══════════════════════════════════
+   MAP SECTION
+══════════════════════════════════ */
+.map-wrap { position: relative; z-index: 10; background: var(--bg3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; }
+.map-inner { max-width: 1300px; margin: 0 auto; padding: 80px 56px; }
+.map-layout { display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: start; }
+.map-visual { position: relative; height: 420px; background: var(--surface); border: 1px solid var(--border-md); border-radius: 5px; overflow: hidden; }
+.map-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 40px 40px; }
+.map-glow { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(255,78,26,.06) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+
+/* RGV map dots */
+.map-pin { position: absolute; cursor: pointer; }
+.map-pin-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--ember); border: 2px solid rgba(255,78,26,.4); box-shadow: 0 0 0 4px rgba(255,78,26,.15); transition: all .25s; position: relative; z-index: 2; animation: pinPulse 2.5s ease-in-out infinite; }
+.map-pin-dot.gold { background: var(--gold); border-color: rgba(232,160,32,.4); box-shadow: 0 0 0 4px rgba(232,160,32,.15); animation: pinPulseGold 2.5s ease-in-out infinite; }
+.map-pin-dot.blue { background: #60A5FA; border-color: rgba(96,165,250,.4); box-shadow: 0 0 0 4px rgba(96,165,250,.15); animation: pinPulseBlue 2.5s ease-in-out infinite; }
+@keyframes pinPulse { 0%,100%{box-shadow:0 0 0 4px rgba(255,78,26,.15)} 50%{box-shadow:0 0 0 8px rgba(255,78,26,.06)} }
+@keyframes pinPulseGold { 0%,100%{box-shadow:0 0 0 4px rgba(232,160,32,.15)} 50%{box-shadow:0 0 0 8px rgba(232,160,32,.06)} }
+@keyframes pinPulseBlue { 0%,100%{box-shadow:0 0 0 4px rgba(96,165,250,.15)} 50%{box-shadow:0 0 0 8px rgba(96,165,250,.06)} }
+.map-pin-label { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 8px; background: rgba(8,9,16,.9); border: 1px solid var(--border-md); border-radius: 2px; padding: 4px 10px; white-space: nowrap; font-family: 'Space Mono', monospace; font-size: .5rem; letter-spacing: .12em; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .2s; backdrop-filter: blur(8px); }
+.map-pin:hover .map-pin-label { opacity: 1; }
+.map-pin:hover .map-pin-dot { transform: scale(1.3); }
+
+.map-legend { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; background: rgba(8,9,16,.8); border: 1px solid var(--border); border-radius: 3px; position: absolute; bottom: 14px; right: 14px; backdrop-filter: blur(8px); }
+.legend-item { display: flex; align-items: center; gap: 8px; font-family: 'Space Mono', monospace; font-size: .48rem; letter-spacing: .1em; color: var(--ink-dim); text-transform: uppercase; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* map right sidebar */
+.map-sidebar { display: flex; flex-direction: column; gap: 14px; }
+.map-card { padding: 18px 20px; border: 1px solid var(--border-md); border-radius: 4px; background: var(--surface); cursor: pointer; transition: all .25s; }
+.map-card:hover, .map-card.active { border-color: rgba(255,78,26,.25); background: var(--ember-light); }
+.map-card-area { font-family: 'Space Mono', monospace; font-size: .5rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ember); margin-bottom: 4px; }
+.map-card-name { font-family: 'Orbitron', monospace; font-size: .76rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.map-card-addr { font-family: 'Space Mono', monospace; font-size: .54rem; color: var(--ink-dim); letter-spacing: .06em; }
+.map-label { font-family: 'Space Mono', monospace; font-size: .52rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 14px; display: block; }
+
+/* RGV watermark */
+.map-region-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Orbitron', monospace; font-size: 4rem; font-weight: 900; color: rgba(255,255,255,.025); letter-spacing: .08em; pointer-events: none; white-space: nowrap; }
+
+/* ══════════════════════════════════
+   DEVELOPMENT PIPELINE
+══════════════════════════════════ */
+.pipeline-wrap { position: relative; z-index: 10; background: var(--bg2); border-top: 1px solid var(--border); overflow: hidden; }
+.pipeline-wrap::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+.pipeline-inner { max-width: 1300px; margin: 0 auto; padding: 96px 56px; position: relative; z-index: 1; }
+.pipeline-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; margin-top: 48px; }
+.pipeline-col { background: var(--surface); padding: 28px 24px; }
+.pipeline-col-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.pipeline-col-title { font-family: 'Orbitron', monospace; font-size: .65rem; font-weight: 700; color: var(--ink-dim); letter-spacing: .1em; text-transform: uppercase; }
+.pipeline-count { font-family: 'Orbitron', monospace; font-size: .72rem; font-weight: 900; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.pipeline-count.ember { background: rgba(255,78,26,.15); color: var(--ember); }
+.pipeline-count.gold { background: rgba(232,160,32,.15); color: var(--gold); }
+.pipeline-count.blue { background: rgba(58,128,255,.15); color: #60A5FA; }
+.pipeline-count.green { background: rgba(34,197,94,.15); color: #4ADE80; }
+.pipeline-item { padding: 12px 14px; border-radius: 3px; border: 1px solid var(--border); background: var(--bg2); margin-bottom: 10px; transition: all .25s; cursor: default; }
+.pipeline-item:hover { border-color: var(--border-strong); transform: translateX(3px); }
+.pipeline-item:last-child { margin-bottom: 0; }
+.pi-name { font-family: 'Orbitron', monospace; font-size: .6rem; font-weight: 700; color: var(--ink); letter-spacing: .03em; margin-bottom: 4px; }
+.pi-addr { font-family: 'Space Mono', monospace; font-size: .5rem; color: var(--ink-dim); letter-spacing: .06em; }
+.pi-tag { display: inline-block; margin-top: 6px; padding: 2px 7px; border-radius: 2px; font-family: 'Space Mono', monospace; font-size: .44rem; letter-spacing: .1em; text-transform: uppercase; }
+.pi-tag.ember { border: 1px solid rgba(255,78,26,.2); color: var(--ember); background: rgba(255,78,26,.06); }
+.pi-tag.gold { border: 1px solid rgba(232,160,32,.2); color: var(--gold); background: rgba(232,160,32,.06); }
+.pi-tag.blue { border: 1px solid rgba(96,165,250,.2); color: #60A5FA; background: rgba(96,165,250,.06); }
+.pi-tag.green { border: 1px solid rgba(74,222,128,.2); color: #4ADE80; background: rgba(34,197,94,.06); }
+
+/* ══════════════════════════════════
+   CTA BANNER
+══════════════════════════════════ */
+.cta-banner { position: relative; z-index: 10; background: var(--bg); border-top: 1px solid var(--border); overflow: hidden; }
+.cta-banner::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px); background-size: 60px 60px; }
+.cta-banner::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 100% at 50% 50%, transparent 20%, rgba(8,9,16,.75) 100%); }
+.cta-beam-h { position: absolute; left: 0; width: 140px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,78,26,.35) 40%, rgba(255,78,26,.7) 50%, rgba(255,78,26,.35) 60%, transparent); filter: blur(0.5px); pointer-events: none; z-index: 1; transform: translateX(-140px); }
+.cta-beam-h:nth-child(1) { top: 30%; animation: ctaBeamH 6s cubic-bezier(.4,0,.6,1) 0s infinite; }
+.cta-beam-h:nth-child(2) { top: 65%; animation: ctaBeamH 6s cubic-bezier(.4,0,.6,1) 2.5s infinite; }
+@keyframes ctaBeamH { 0%{transform:translateX(-140px);opacity:0} 4%{opacity:1} 96%{opacity:1} 100%{transform:translateX(calc(100vw + 140px));opacity:0} }
+.cta-inner { position: relative; z-index: 2; max-width: 1300px; margin: 0 auto; padding: 96px 56px; text-align: center; }
+.cta-label { font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--ember); margin-bottom: 14px; opacity: .8; }
+.cta-title { font-family: 'Orbitron', monospace; font-weight: 900; font-size: clamp(1.9rem, 4.2vw, 3.2rem); color: var(--ink); line-height: 1.1; margin-bottom: 18px; letter-spacing: -.01em; }
+.cta-title span { background: linear-gradient(115deg, var(--ember), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.cta-sub { font-size: .96rem; color: var(--ink-muted); max-width: 520px; margin: 0 auto 36px; line-height: 1.76; font-weight: 300; }
+.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-white { background: var(--ember); color: #fff; font-family: 'Orbitron', monospace; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; padding: 13px 28px; border-radius: 3px; text-decoration: none; font-weight: 700; transition: all .25s; box-shadow: 0 0 24px rgba(255,78,26,.3); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,78,26,.4); }
+.btn-ghost-white { background: transparent; border: 1.5px solid var(--border-strong); color: var(--ink-muted); font-family: 'Orbitron', monospace; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; padding: 13px 28px; border-radius: 3px; text-decoration: none; transition: all .25s; }
+.btn-ghost-white:hover { border-color: var(--ember); color: var(--ember); background: var(--ember-light); transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 10;
+  background: var(--bg3);
+  border-top: 1px solid var(--border);
+  padding: 40px 0 0 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.footer-logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.1rem; color: var(--ink); letter-spacing: .06em; }
+.footer-logo span { background: linear-gradient(115deg, var(--ember), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.footer-nav { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+.footer-nav a { font-family: 'Space Mono', monospace; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(240,238,248,.45); text-decoration: none; transition: color .25s; }
+.footer-nav a:hover { color: var(--ember); }
+.footer-info { font-family: 'Space Mono', monospace; font-size: .58rem; color: rgba(240,238,248,.35); letter-spacing: .1em; }
+.footer-copy { font-family: 'Space Mono', monospace; font-size: .5rem; color: rgba(240,238,248,.2); letter-spacing: .1em; text-transform: uppercase; padding-bottom: 32px; }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 999; background: rgba(8,9,16,.96); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; backdrop-filter: blur(20px); }
+.lightbox.open { opacity: 1; pointer-events: all; }
+.lightbox-inner { position: relative; max-width: 900px; width: 94vw; }
+.lightbox-img { width: 100%; border-radius: 5px; border: 1px solid var(--border-md); }
+.lightbox-close { position: absolute; top: -40px; right: 0; background: none; border: none; color: var(--ink-dim); font-family: 'Space Mono', monospace; font-size: .6rem; letter-spacing: .14em; cursor: pointer; transition: color .2s; }
+.lightbox-close:hover { color: var(--ember); }
+.lightbox-bg { position: absolute; width: 100%; height: 100%; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', monospace; font-weight: 900; font-size: 2rem; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 44px; padding: 60px 28px; }
+  .card-layout, .card-layout.reverse { grid-template-columns: 1fr; }
+  .card-layout.reverse .card-gallery, .card-layout.reverse .card-info { order: unset; }
+  .card-gallery { height: 280px; }
+  .map-layout { grid-template-columns: 1fr; }
+  .pipeline-grid { grid-template-columns: repeat(2,1fr); }
+  .philosophy-grid { grid-template-columns: 1fr; }
+  .properties-inner, .map-inner, .pipeline-inner { padding-left: 28px; padding-right: 28px; }
+  .cta-inner { padding-left: 28px; padding-right: 28px; }
+  .nav { padding: 14px 22px; }
+  .nav-links { display: none; }
+  footer { padding: 28px 0 0 0; }
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 600px) {
+  .pipeline-grid { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["RealEstateAgent", "LocalBusiness"],
+      "@id": "https://956mars.com/realestate.html#business",
+      "name": "956Mars Group LLC",
+      "url": "https://956mars.com/realestate.html",
+      "telephone": "+1-956-367-2273",
+      "email": "info@956mars.com",
+      "description": "956Mars Group LLC builds and develops quality homes in the Rio Grande Valley, Texas. From raw land to finished homes — Harlingen, McAllen, Mission, Edinburg, Pharr, and Mercedes.",
+      "founder": {
+        "@type": "Person",
+        "name": "Manny Martinez Jr."
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "McAllen",
+        "addressRegion": "TX",
+        "postalCode": "78504",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.2034,
+        "longitude": -98.2300
+      },
+      "areaServed": [
+        "Harlingen, TX", "McAllen, TX", "Mission, TX",
+        "Edinburg, TX", "Pharr, TX", "Mercedes, TX"
+      ],
+      "serviceType": ["Residential Real Estate", "New Construction", "Land Development"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://956mars.com/realestate.html",
+      "url": "https://956mars.com/realestate.html",
+      "name": "Real Estate — 956MARS Group LLC",
+      "description": "956Mars Group LLC builds quality homes in the Rio Grande Valley. Owner-operated, new construction, from raw land to finished home.",
+      "isPartOf": { "@id": "https://956mars.com/#website" }
+    },
+    {
+      "@type": "Residence",
+      "name": "2602 S Gartuck Circle",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2602 S Gartuck Circle",
+        "addressLocality": "Harlingen",
+        "addressRegion": "TX",
+        "postalCode": "78552",
+        "addressCountry": "US"
+      },
+      "description": "956Mars Group LLC active development project — new construction residential home in Harlingen, TX.",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/PreOrder",
+        "seller": { "@id": "https://956mars.com/realestate.html#business" }
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">956<span>MARS</span></a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="realestate.html" class="active">Real Estate</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#map">Locations</a></li>
+    <li><a href="merch.html">Merch</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker">
+    <div class="ticker-item"><span class="ticker-sep">▸</span> RGV Real Estate &nbsp;<span class="ticker-val">Active Portfolio</span></div>
+    <div class="ticker-item"><span class="ticker-sep">◆</span> 956Mars Group LLC &nbsp;<span class="ticker-val">McAllen, TX</span></div>
+    <div class="ticker-item"><span class="ticker-sep">▸</span> From Raw Land to Finished Home &nbsp;<span class="ticker-val">Owner-Direct</span></div>
+    <div class="ticker-item"><span class="ticker-sep">◆</span> Harlingen · McAllen · Mission · Edinburg · Pharr · Mercedes &nbsp;<span class="ticker-val">RGV</span></div>
+    <div class="ticker-item"><span class="ticker-sep">▸</span> New Construction &nbsp;<span class="ticker-val">1 Project Active</span></div>
+    <div class="ticker-item"><span class="ticker-sep">◆</span> Call 956-367-2273 &nbsp;<span class="ticker-val">Schedule a Tour</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-sep">▸</span> RGV Real Estate &nbsp;<span class="ticker-val">Active Portfolio</span></div>
+    <div class="ticker-item"><span class="ticker-sep">◆</span> 956Mars Group LLC &nbsp;<span class="ticker-val">McAllen, TX</span></div>
+    <div class="ticker-item"><span class="ticker-sep">▸</span> From Raw Land to Finished Home &nbsp;<span class="ticker-val">Owner-Direct</span></div>
+    <div class="ticker-item"><span class="ticker-sep">◆</span> Harlingen · McAllen · Mission · Edinburg · Pharr · Mercedes &nbsp;<span class="ticker-val">RGV</span></div>
+    <div class="ticker-item"><span class="ticker-sep">▸</span> New Construction &nbsp;<span class="ticker-val">1 Project Active</span></div>
+    <div class="ticker-item"><span class="ticker-sep">◆</span> Call 956-367-2273 &nbsp;<span class="ticker-val">Schedule a Tour</span></div>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<div class="hero-wrap">
+  <div class="hero-grid-bg">
+    <div class="hero-scanline"></div><div class="hero-scanline"></div>
+    <div class="hero-scanline"></div><div class="hero-scanline"></div>
+    <div class="hero-vline"></div><div class="hero-vline"></div><div class="hero-vline"></div>
+    <div class="hero-glow hero-glow-1"></div><div class="hero-glow hero-glow-2"></div>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-logo-badge">
+        <div class="hlb-logo-wrap">
+          <img src="Assets/956MAINLOGO.jpeg" alt="956Mars Group LLC" class="hlb-logo-img">
+        </div>
+        <div class="hlb-divider"></div>
+        <div class="hlb-text">
+          <span class="hlb-super">Real Estate Division</span>
+          <span class="hlb-name">956Mars Group LLC</span>
+          <span class="hlb-sub">Owner-Operated · RGV, Texas</span>
+          <div class="hlb-corner"></div>
+        </div>
+      </div>
+      <h1 class="hero-title">We Don't Just<br>Build Homes.<br><span class="accent">We Deliver Them.</span></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">956Mars acquires <strong>raw land</strong> in the Rio Grande Valley, develops the infrastructure, and constructs finished homes.</p>
+      <div class="hero-chips">
+        <span class="chip">Land Acquisition</span>
+        <span class="chip">Development</span>
+        <span class="chip">New Construction</span>
+        <span class="chip">Direct from Owner</span>
+        <span class="chip">RGV Focus</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#properties" class="btn-main">View Properties</a>
+        <a href="#contact" class="btn-outline">Schedule a Tour</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-bento">
+        <div class="bento-cell bento-cell-tall">
+          <img src="Assets/1.PNG" alt="Luxury home exterior">
+          <div class="bento-badge"></div>
+          <div class="bento-label"></div>
+        </div>
+        <div class="bento-cell">
+          <img src="Assets/realestate/11.PNG" alt="Modern home exterior">
+          <div class="bento-label"></div>
+        </div>
+        <div class="bento-cell">
+          <img src="Assets/2.PNG" alt="Home interior living room">
+          <div class="bento-label"></div>
+        </div>
+        <div class="bento-cell bento-cell-wide">
+          <img src="Assets/hero/4.jpg" alt="Modern suburban homes">
+          <div class="bento-label">RGV — Rio Grande Valley Developments</div>
+        </div>
+      </div>      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-row">
+  <div class="stat-cell"><span class="stat-num" data-target="12">0</span><span class="stat-lbl">Properties Built</span></div>
+  <div class="stat-cell"><span class="stat-num" data-target="8">0</span><span class="stat-lbl">Families Housed</span></div>
+  <div class="stat-cell"><span class="stat-num" data-target="3">0</span><span class="stat-lbl">Active Projects</span></div>
+  <div class="stat-cell"><span class="stat-num" id="stat-acres" data-target="47">0</span><span class="stat-lbl">Acres Developed</span></div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ══ PHILOSOPHY ══ -->
+<div class="philosophy-wrap" id="philosophy">
+  <div class="philosophy-inner">
+    <div class="section-eyebrow"><span class="eyebrow-dot"></span> Our Approach</div>
+    <h2 class="section-title">The 956Mars <span>Build Model</span></h2>
+    <p class="section-sub">Most real estate operations stop at the surface. We go deeper — acquiring raw land, developing it from the ground up, and delivering finished homes directly to families in the Rio Grande Valley.</p>
+    <div class="philosophy-grid">
+      <div class="philo-card">
+        <div class="philo-step">01</div>
+        <div class="philo-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 3v18"/></svg>
+        </div>
+        <div class="philo-title">Find Raw Land</div>
+        <p class="philo-text">We scout undeveloped parcels in high-growth RGV zones — Harlingen, McAllen, Mission, Edinburg, Pharr, Mercedes. We buy land others overlook, because we see what it can become.</p>
+      </div>
+      <div class="philo-card">
+        <div class="philo-step">02</div>
+        <div class="philo-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="philo-title">Develop & Build</div>
+        <p class="philo-text">From permits to pour, framing to finish — we manage every phase in-house. This end-to-end control means better quality, faster timelines, and lower cost passed on to buyers.</p>
+      </div>
+      <div class="philo-card">
+        <div class="philo-step">03</div>
+        <div class="philo-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="philo-title">Delivered to Families</div>
+        <p class="philo-text">We build homes for families to live in — and connect directly with buyers, cutting out the middlemen. The 956 mission is to leave no family behind.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ══ PROPERTIES ══ -->
+<div class="properties-wrap" id="properties">
+  <div class="properties-inner">
+    <div class="section-eyebrow"><span class="eyebrow-dot"></span> Our Portfolio</div>
+    <h2 class="section-title">Featured <span>Properties</span></h2>
+    <p class="section-sub">From raw land to finished homes and 4-plex investments — explore what 956Mars Group LLC has available right now in the Rio Grande Valley.</p>
+
+    <div class="prop-filter-bar">
+      <button class="filter-btn active" data-filter="all">All Properties</button>
+      <div class="filter-sep"></div>
+      <button class="filter-btn" data-filter="available">Available</button>
+      <button class="filter-btn" data-filter="development">In Development</button>
+      <button class="filter-btn" data-filter="forsale">For Sale</button>
+    </div>
+
+    <!-- ─ PROPERTY 1: Available 4-Plex Units — 1009 W La Pointe Ave ─ -->
+    <div class="property-card" data-status="available">
+      <div class="card-layout">
+        <div class="card-gallery" data-gallery="1">
+          <div class="gallery-slides">
+            <div class="gallery-slide active">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/1.webp" alt="1009 W La Pointe Ave - Photo 1" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/2.webp" alt="1009 W La Pointe Ave - Photo 2" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/3.webp" alt="1009 W La Pointe Ave - Photo 3" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/4.webp" alt="1009 W La Pointe Ave - Photo 4" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/5.webp" alt="1009 W La Pointe Ave - Photo 5" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/6.webp" alt="1009 W La Pointe Ave - Photo 6" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/7.webp" alt="1009 W La Pointe Ave - Photo 7" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/8.webp" alt="1009 W La Pointe Ave - Photo 8" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/9.webp" alt="1009 W La Pointe Ave - Photo 9" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/10.webp" alt="1009 W La Pointe Ave - Photo 10" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/11.webp" alt="1009 W La Pointe Ave - Photo 11" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/12.webp" alt="1009 W La Pointe Ave - Photo 12" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/1009 W La Pointe Ave, Mission, TX 78573/13.webp" alt="1009 W La Pointe Ave - Photo 13" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-overlay"></div>
+          <div style="position:absolute;top:12px;left:12px;z-index:10;display:flex;flex-direction:column;gap:6px;">
+            <div style="background:linear-gradient(135deg,#FF4E1A,#FF6A3A);border-radius:3px;padding:5px 12px;font-family:'Orbitron',monospace;font-size:.48rem;letter-spacing:.14em;color:#fff;font-weight:700;box-shadow:0 4px 16px rgba(255,78,26,.4);">AVAILABLE · $530,000</div>
+            <div style="background:linear-gradient(135deg,#1a3a6e,#3A80FF);border-radius:3px;padding:5px 12px;font-family:'Orbitron',monospace;font-size:.48rem;letter-spacing:.14em;color:#fff;font-weight:700;box-shadow:0 4px 16px rgba(58,128,255,.35);">FOR LEASE · 1-YEAR</div>
+          </div>
+          <div class="gallery-count"><span class="cur-slide">1</span> / 13</div>
+          <button class="gallery-prev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="gallery-next"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+          <div class="gallery-nav">
+            <button class="gallery-dot active" data-idx="0"></button>
+            <button class="gallery-dot" data-idx="1"></button>
+            <button class="gallery-dot" data-idx="2"></button>
+            <button class="gallery-dot" data-idx="3"></button>
+            <button class="gallery-dot" data-idx="4"></button>
+            <button class="gallery-dot" data-idx="5"></button>
+            <button class="gallery-dot" data-idx="6"></button>
+            <button class="gallery-dot" data-idx="7"></button>
+            <button class="gallery-dot" data-idx="8"></button>
+            <button class="gallery-dot" data-idx="9"></button>
+            <button class="gallery-dot" data-idx="10"></button>
+            <button class="gallery-dot" data-idx="11"></button>
+            <button class="gallery-dot" data-idx="12"></button>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-tag">4-Plex · Available · For Lease · Mission, TX</div>
+          <div class="card-name">1009 W La Pointe Ave</div>
+          <div class="card-address">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            1009 W La Pointe Ave, Mission, TX 78573
+          </div>
+          <div class="build-stages">
+            <span class="stage-chip done"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 4 Units</span>
+            <span class="stage-chip done"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Fully Equipped</span>
+            <span class="stage-chip done" style="background:rgba(255,78,26,.15);border-color:rgba(255,78,26,.4);color:#FF4E1A;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Owner Offering — $530,000</span>
+            <span class="stage-chip done" style="background:rgba(58,128,255,.12);border-color:rgba(58,128,255,.4);color:#3A80FF;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> For Lease — 1-Year Term</span>
+          </div>
+          <p class="card-desc">A 4-plex in Mission, TX with two 2-bed/2-bath units and two 3-bed/2-bath units. Every unit includes washer, dryer, refrigerator, and stove, plus 2 covered parking spaces. <strong>Available for a 1-year lease</strong> — perfect for investors or owner-occupants. <strong>The entire 4-plex is also available for direct ownership transfer at $530,000</strong>, a strong income-producing asset with immediate rental returns.</p>
+          <div class="spec-grid">
+            <div class="spec-cell"><div class="spec-label">Unit Mix</div><div class="spec-value">2×(2BD/2BA) · 2×(3BD/2BA)</div></div>
+            <div class="spec-cell"><div class="spec-label">Parking</div><div class="spec-value">2 Covered Spaces / Unit</div></div>
+            <div class="spec-cell"><div class="spec-label">Appliances</div><div class="spec-value">W/D · Fridge · Stove</div></div>
+            <div class="spec-cell"><div class="spec-label">Lease Term</div><div class="spec-value">1-Year Lease</div></div>
+          </div>
+
+          <!-- Dual pricing callout -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0;">
+            <div style="background:rgba(255,78,26,.07);border:1px solid rgba(255,78,26,.25);border-radius:5px;padding:16px 18px;">
+              <div style="font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,78,26,.7);margin-bottom:6px;">Owner Offering</div>
+              <div style="font-family:'Orbitron',monospace;font-weight:900;font-size:1.25rem;background:linear-gradient(115deg,#FF4E1A,#E8A020);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">$530,000</div>
+              <div style="font-size:.75rem;color:rgba(240,238,248,.55);margin-top:4px;">Full 4-Plex · Owner Transfer</div>
+            </div>
+            <div style="background:rgba(58,128,255,.07);border:1px solid rgba(58,128,255,.25);border-radius:5px;padding:16px 18px;">
+              <div style="font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(58,128,255,.7);margin-bottom:6px;">For Lease</div>
+              <div style="font-family:'Orbitron',monospace;font-weight:900;font-size:1.25rem;color:#3A80FF;line-height:1;">Call for Rate</div>
+              <div style="font-size:.75rem;color:rgba(240,238,248,.55);margin-top:4px;">1-Year Term · 2BD/2BA Unit</div>
+            </div>
+          </div>
+
+          <div class="card-price-row" style="margin-top:16px;">
+            <div class="card-btns" style="width:100%;justify-content:flex-start;">
+              <a href="tel:9563672273" class="btn-card-primary">Call for Details</a>
+              <button class="btn-card-ghost" onclick="openLightbox('1009 W La Pointe Ave')">View Gallery</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   
+
+    <!-- ─ PROPERTY 4: Pharr 4-Plex — 905 W Carmel Ave ─ -->
+    <div class="property-card" data-status="available">
+      <div class="card-layout reverse">
+        <div class="card-gallery" data-gallery="4">
+          <div class="gallery-slides">
+            <div class="gallery-slide active">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/905 W Carmel Ave, Pharr, TX 78577/1.jpg" alt="905 W Carmel Ave - Photo 1" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/905 W Carmel Ave, Pharr, TX 78577/2.jpg" alt="905 W Carmel Ave - Photo 2" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/905 W Carmel Ave, Pharr, TX 78577/3.jpg" alt="905 W Carmel Ave - Photo 3" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/905 W Carmel Ave, Pharr, TX 78577/4.jpg" alt="905 W Carmel Ave - Photo 4" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/905 W Carmel Ave, Pharr, TX 78577/5.jpg" alt="905 W Carmel Ave - Photo 5" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/905 W Carmel Ave, Pharr, TX 78577/6.jpg" alt="905 W Carmel Ave - Photo 6" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-overlay"></div>
+          <div class="prop-status status-available">Airbnb · Short &amp; Long Term</div>
+          <div class="gallery-count"><span class="cur-slide">1</span> / 6</div>
+          <button class="gallery-prev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="gallery-next"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+          <div class="gallery-nav">
+            <button class="gallery-dot active" data-idx="0"></button>
+            <button class="gallery-dot" data-idx="1"></button>
+            <button class="gallery-dot" data-idx="2"></button>
+            <button class="gallery-dot" data-idx="3"></button>
+            <button class="gallery-dot" data-idx="4"></button>
+            <button class="gallery-dot" data-idx="5"></button>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-tag">4-Plex · Rental · Pharr, TX · Airbnb Available</div>
+          <div class="card-name">905 W Carmel Ave</div>
+          <div class="card-address">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            905 W Carmel Ave, Pharr, TX 78577
+          </div>
+          <div class="build-stages">
+            <span class="stage-chip done"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 4 Units</span>
+            <span class="stage-chip done"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Fully Equipped</span>
+            <span class="stage-chip done"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Airbnb Unit Available</span>
+            <span class="stage-chip done"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 2 Covered Parking / Unit</span>
+          </div>
+          <p class="card-desc">A well-maintained 4-plex in Pharr, TX — two 2-bed/2-bath units and two 3-bed/2-bath units. Every unit is fully equipped with washer, dryer, refrigerator, and stove, plus 2 covered parking spaces. <strong>One unit is operated as a short-term and long-term Airbnb</strong> — inquire for availability and nightly/monthly rates.</p>
+          <div class="spec-grid">
+            <div class="spec-cell"><div class="spec-label">Unit Mix</div><div class="spec-value">2×(2BD/2BA) · 2×(3BD/2BA)</div></div>
+            <div class="spec-cell"><div class="spec-label">Parking</div><div class="spec-value">2 Covered / Unit</div></div>
+            <div class="spec-cell"><div class="spec-label">Appliances</div><div class="spec-value">W/D · Fridge · Stove</div></div>
+            <div class="spec-cell"><div class="spec-label">Airbnb</div><div class="spec-value">Short &amp; Long Term</div></div>
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price">Call for Rates</div>
+              <div class="card-price-sub">Airbnb Available · Short-Term &amp; Long-Term</div>
+            </div>
+            <div class="card-btns">
+              <a href="tel:9563672273" class="btn-card-primary">Inquire Now</a>
+              <button class="btn-card-ghost" onclick="openLightbox('905 W Carmel Ave')">View Gallery</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- ─ AIRBNB CARD: 905 W Carmel Ave — Furnished Unit ─ -->
+    <div class="property-card" data-status="available" style="border-color:rgba(255,56,92,.35);--card-top-bar:linear-gradient(90deg,#FF385C,#FF5A1F,#E8A020);">
+      <style>.property-card[data-status="available"]:has([data-gallery="5"])::before{background:linear-gradient(90deg,#FF385C,#FF5A1F,#E8A020)!important;height:3px!important;}</style>
+      <div class="card-layout">
+        <div class="card-gallery" data-gallery="5">
+          <div class="gallery-slides">
+            <div class="gallery-slide active">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/1.avif" alt="Airbnb Unit - Photo 1" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/2.avif" alt="Airbnb Unit - Photo 2" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/3.avif" alt="Airbnb Unit - Photo 3" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/4.avif" alt="Airbnb Unit - Photo 4" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/5.avif" alt="Airbnb Unit - Photo 5" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/6.avif" alt="Airbnb Unit - Photo 6" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/7.avif" alt="Airbnb Unit - Photo 7" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/8.avif" alt="Airbnb Unit - Photo 8" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/9.avif" alt="Airbnb Unit - Photo 9" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+            <div class="gallery-slide">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="Assets/realestate/10.avif" alt="Airbnb Unit - Photo 10" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-overlay"></div>
+          <!-- Airbnb badge -->
+          <div style="position:absolute;top:12px;left:12px;z-index:10;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FF385C,#FF5A1F);border-radius:4px;padding:7px 14px;font-family:'Orbitron',monospace;font-size:.5rem;letter-spacing:.14em;color:#fff;font-weight:700;box-shadow:0 4px 20px rgba(255,56,92,.5);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              AIRBNB · FURNISHED
+            </div>
+            <div style="background:rgba(8,9,16,.82);border:1px solid rgba(255,56,92,.3);border-radius:3px;padding:5px 12px;font-family:'Space Mono',monospace;font-size:.46rem;letter-spacing:.14em;color:rgba(240,238,248,.75);">BOOK ON AIRBNB</div>
+          </div>
+          <div class="gallery-count"><span class="cur-slide">1</span> / 10</div>
+          <button class="gallery-prev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="gallery-next"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+          <div class="gallery-nav">
+            <button class="gallery-dot active" data-idx="0"></button>
+            <button class="gallery-dot" data-idx="1"></button>
+            <button class="gallery-dot" data-idx="2"></button>
+            <button class="gallery-dot" data-idx="3"></button>
+            <button class="gallery-dot" data-idx="4"></button>
+            <button class="gallery-dot" data-idx="5"></button>
+            <button class="gallery-dot" data-idx="6"></button>
+            <button class="gallery-dot" data-idx="7"></button>
+            <button class="gallery-dot" data-idx="8"></button>
+            <button class="gallery-dot" data-idx="9"></button>
+          </div>
+        </div>
+        <div class="card-info">
+          <!-- Airbnb wordmark strip -->
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,56,92,.18);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#FF385C"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span style="font-family:'Orbitron',monospace;font-size:.65rem;letter-spacing:.18em;font-weight:700;background:linear-gradient(115deg,#FF385C,#FF5A1F);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-transform:uppercase;">Listed on Airbnb · Fully Furnished</span>
+          </div>
+          <div class="card-tag">Airbnb · Short-Term &amp; Long-Term · Pharr, TX</div>
+          <div class="card-name">905 W Carmel Ave — <span style="background:linear-gradient(115deg,#FF385C,#FF5A1F);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Airbnb Unit</span></div>
+          <div class="card-address">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            905 W Carmel Ave, Pharr, TX 78577
+          </div>
+          <div class="build-stages">
+            <span class="stage-chip done" style="background:rgba(255,56,92,.12);border-color:rgba(255,56,92,.4);color:#FF385C;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Fully Furnished</span>
+            <span class="stage-chip done" style="background:rgba(255,56,92,.12);border-color:rgba(255,56,92,.4);color:#FF385C;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Move-In Ready</span>
+            <span class="stage-chip done"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> W/D · Fridge · Stove</span>
+            <span class="stage-chip done"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 2 Covered Parking</span>
+          </div>
+          <p class="card-desc">One of the four units at 905 W Carmel Ave is <strong>fully furnished and listed on Airbnb</strong> — ready to book for short stays or extended monthly stays. The unit comes equipped with everything you need: stylish furnishings, washer/dryer, refrigerator, stove, and 2 covered parking spaces. <strong>Perfect for travelers, relocating professionals, or anyone who wants the comfort of home without the commitment.</strong></p>
+          <div class="spec-grid">
+            <div class="spec-cell"><div class="spec-label">Stay Type</div><div class="spec-value">Nightly · Weekly · Monthly</div></div>
+            <div class="spec-cell"><div class="spec-label">Furnished</div><div class="spec-value">Fully Furnished</div></div>
+            <div class="spec-cell"><div class="spec-label">Appliances</div><div class="spec-value">W/D · Fridge · Stove</div></div>
+            <div class="spec-cell"><div class="spec-label">Parking</div><div class="spec-value">2 Covered / Unit</div></div>
+          </div>
+          <!-- Airbnb CTA callout -->
+          <div style="margin:18px 0 0;background:linear-gradient(135deg,rgba(255,56,92,.1),rgba(255,90,31,.06));border:1px solid rgba(255,56,92,.28);border-radius:6px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div>
+              <div style="font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,56,92,.8);margin-bottom:5px;">Book Direct on Airbnb</div>
+              <div style="font-family:'Orbitron',monospace;font-weight:900;font-size:1.1rem;color:#FF385C;line-height:1.1;">Check Availability</div>
+              <div style="font-size:.75rem;color:rgba(240,238,248,.5);margin-top:4px;">Short-Term · Long-Term · Instant Book</div>
+            </div>
+            <a href="https://www.airbnb.com/rooms/845978050145891851?unique_share_id=2a655585-27cd-4ef0-b9a7-d4727e664b92&viralityEntryPoint=1&s=76" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FF385C,#FF5A1F);color:#fff;font-family:'Orbitron',monospace;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;border-radius:4px;text-decoration:none;transition:box-shadow .3s,transform .2s;box-shadow:0 4px 18px rgba(255,56,92,.35);white-space:nowrap;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(255,56,92,.55)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 18px rgba(255,56,92,.35)'">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              View on Airbnb
+            </a>
+          </div>
+          <div class="card-price-row" style="margin-top:14px;">
+            <div>
+              <div class="card-price" style="color:#FF385C;">Call for Rates</div>
+              <div class="card-price-sub">Nightly &amp; Monthly Pricing Available</div>
+            </div>
+            <div class="card-btns">
+              <a href="tel:9563672273" class="btn-card-primary" style="background:linear-gradient(135deg,#FF385C,#FF5A1F);">Inquire Now</a>
+              <button class="btn-card-ghost" onclick="openLightbox('905 W Carmel Ave — Airbnb Unit')">View Gallery</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ PROPERTY 3: 2602 S Gartuck Cir — Harlingen ─ -->
+    <div class="property-card" data-status="development">
+      <div class="card-layout">
+        <div class="card-gallery" data-gallery="3">
+          <div class="gallery-slides">
+            <div class="gallery-slide active">
+              <div class="gallery-slide-bg" style="background:#080910;">
+                <img src="https://res.cloudinary.com/dgjpxvdr5/image/upload/v1777857671/WhatsApp_Image_2026-05-04_at_6.01.15_AM_jkzau2.jpg" alt="2602 S Gartuck Circle" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-overlay"></div>
+          <div class="prop-status" style="background:rgba(232,160,32,.85);">Under Construction</div>
+          <div class="gallery-count"><span class="cur-slide">1</span> / 1</div>
+          <button class="gallery-prev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="gallery-next"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+          <div class="gallery-nav">
+            <button class="gallery-dot active" data-idx="0"></button>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-tag">Residential · Under Construction · Harlingen, TX</div>
+          <div class="card-name">2602 S Gartuck Circle</div>
+          <div class="card-address">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            2602 S Gartuck Circle, Harlingen, TX 78552
+          </div>
+          <div class="build-stages">
+            <span class="stage-chip active">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg> Under Construction
+            </span>
+            <span class="stage-chip pending">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Branding Coming Soon
+            </span>
+          </div>
+          <p class="card-desc">956Mars Group LLC is actively developing this property at 2602 S Gartuck Circle in Harlingen, TX. Full branding, specs, and pricing details are coming soon. <strong>Stay tuned — this one won't last.</strong> Contact us directly for early access or to get on the interest list.</p>
+          <div class="spec-grid">
+            <div class="spec-cell"><div class="spec-label">Location</div><div class="spec-value">Harlingen, TX 78552</div></div>
+            <div class="spec-cell"><div class="spec-label">Status</div><div class="spec-value">Under Construction</div></div>
+            <div class="spec-cell"><div class="spec-label">Branding</div><div class="spec-value">Coming Soon</div></div>
+            <div class="spec-cell"><div class="spec-label">Pricing</div><div class="spec-value">TBD — Inquire</div></div>
+          </div>
+          <div class="card-price-row">
+            <div>
+              <div class="card-price">Details Coming Soon</div>
+              <div class="card-price-sub">Contact us to get on the early interest list</div>
+            </div>
+            <div class="card-btns">
+              <a href="tel:9563672273" class="btn-card-primary">Call for Details</a>
+              <a href="mailto:info@956mars.com" class="btn-card-ghost">Email Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /properties-inner -->
+</div><!-- /properties-wrap -->
+
+<div class="map-wrap" id="map">
+  <div class="map-inner">
+    <div class="section-eyebrow"><span class="eyebrow-dot"></span> Where We Build</div>
+    <h2 class="section-title">The Rio Grande <span>Valley</span></h2>
+    <p class="section-sub">We are 100% committed to the 956. Every property we build is in the Rio Grande Valley — the region we grew up in, the region we're invested in, and the region SpaceX chose for its launch site. This is where the future launches.</p>
+    <div class="map-layout">
+      <div class="map-visual" style="padding:0;overflow:hidden;border-radius:8px;border:1px solid var(--border-md);position:relative;">
+        <iframe
+          title="Rio Grande Valley, Texas — 956Mars Group LLC"
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d225825.02115563428!2d-98.2300!3d26.2034!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86656140eb1f3179%3A0xdde846c5b67e0c69!2sRio%20Grande%20Valley%2C%20TX!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+          width="100%"
+          height="100%"
+          style="border:0;display:block;min-height:420px;filter:invert(90%) hue-rotate(180deg) saturate(0.85) brightness(0.88);"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div style="position:absolute;bottom:14px;left:14px;background:rgba(8,9,16,.85);backdrop-filter:blur(10px);border:1px solid var(--border-md);border-radius:4px;padding:8px 14px;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.18em;color:rgba(240,238,248,.65);text-transform:uppercase;pointer-events:none;">Rio Grande Valley · Texas</div>
+      </div>
+      <div class="map-sidebar">
+        <span class="map-label">Properties by Location</span>
+        <div class="map-card active">
+          <div class="map-card-area">Mission, TX</div>
+          <div class="map-card-name">1009 W La Pointe Ave</div>
+          <div class="map-card-addr">Available $530K · For Lease · 4-Plex</div>
+        </div>
+        <div class="map-card">
+          <div class="map-card-area">Pharr, TX</div>
+          <div class="map-card-name">905 W Carmel Ave</div>
+          <div class="map-card-addr">4-Plex · Airbnb Available</div>
+        </div>
+        <div class="map-card">
+          <div class="map-card-area">Harlingen, TX</div>
+          <div class="map-card-name">2602 S Gartuck Circle</div>
+          <div class="map-card-addr">Under Construction · Branding Coming Soon</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ══ PIPELINE ══ -->
+<div class="pipeline-wrap" id="pipeline">
+  <div class="pipeline-inner">
+    <div class="section-eyebrow"><span class="eyebrow-dot"></span> Development Pipeline</div>
+    <h2 class="section-title">What's In <span>The Works</span></h2>
+    <p class="section-sub">A live view of our development pipeline — from land we're evaluating to keys we're handing over. Transparency is part of who we are.</p>
+    <div class="pipeline-grid">
+      <div class="pipeline-col">
+        <div class="pipeline-col-header">
+          <span class="pipeline-col-title">Under Construction</span>
+          <span class="pipeline-count blue">1</span>
+        </div>
+        <div class="pipeline-item">
+          <div class="pi-name">2602 S Gartuck Cir</div>
+          <div class="pi-addr">Harlingen, TX 78552</div>
+          <span class="pi-tag blue">In Progress</span>
+        </div>
+      </div>
+      <div class="pipeline-col">
+        <div class="pipeline-col-header">
+          <span class="pipeline-col-title">Ready / Available</span>
+          <span class="pipeline-count green">2</span>
+        </div>
+        <div class="pipeline-item">
+          <div class="pi-name">1009 W La Pointe Ave</div>
+          <div class="pi-addr">Mission, TX · For Sale · For Lease</div>
+          <span class="pi-tag green">$530K Transfer · Lease Available</span>
+        </div>
+        <div class="pipeline-item">
+          <div class="pi-name">905 W Carmel Ave</div>
+          <div class="pi-addr">Pharr, TX · Airbnb / Rental</div>
+          <span class="pi-tag green">Short &amp; Long Term</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CTA ══ -->
+<div class="cta-banner" id="contact">
+  <div class="cta-beam-h"></div><div class="cta-beam-h"></div>
+  <div class="cta-inner">
+    <div class="cta-label">Ready to Launch?</div>
+    <h2 class="cta-title">Your Future Home<br>Starts as <span>Raw Land.</span></h2>
+    <p class="cta-sub">Whether you want to move into a finished home, get on a pre-completion interest list, or just learn how the 956Mars build model works — we're here. No pressure. Just straightforward conversations about our properties.</p>
+    <div class="cta-btns">
+      <a href="tel:9563672273" class="btn-white">&#9742; Call 956-367-2273</a>
+      <a href="mailto:info@956mars.com" class="btn-ghost-white">Email Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">956<span>MARS</span></div>
+  <nav class="footer-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="realestate.html">Real Estate</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:9563672273">956-367-2273</a>
+    <a href="mailto:info@956mars.com">info@956mars.com</a>
+  </nav>
+  <div class="footer-info">McAllen, TX 78504 &nbsp;·&nbsp; Rio Grande Valley, Texas &nbsp;·&nbsp; 956Mars Group LLC</div>
+  <div class="footer-copy">© 2025 956Mars Group LLC · All Rights Reserved</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<style>
+.lightbox { position:fixed; inset:0; z-index:9000; display:flex; align-items:center; justify-content:center; background:rgba(4,5,10,.96); backdrop-filter:blur(18px); opacity:0; pointer-events:none; transition:opacity .35s ease; }
+.lightbox.open { opacity:1; pointer-events:all; }
+.lightbox-inner { position:relative; width:90vw; max-width:1100px; display:flex; flex-direction:column; gap:16px; }
+.lightbox-header { display:flex; align-items:center; justify-content:space-between; padding:0 4px; }
+.lightbox-title { font-family:'Orbitron',monospace; font-weight:900; font-size:1rem; background:linear-gradient(115deg,#FF4E1A,#E8A020); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:.04em; }
+.lightbox-counter { font-family:'Space Mono',monospace; font-size:.56rem; letter-spacing:.18em; color:rgba(240,238,248,.4); text-transform:uppercase; }
+.lightbox-close { background:transparent; border:1px solid rgba(255,255,255,.12); color:rgba(240,238,248,.6); font-family:'Space Mono',monospace; font-size:.56rem; letter-spacing:.14em; padding:8px 16px; cursor:pointer; transition:all .25s; border-radius:3px; }
+.lightbox-close:hover { border-color:var(--ember); color:var(--ember); }
+/* Main image stage */
+.lb-stage { position:relative; width:100%; height:62vh; background:#080910; border-radius:6px; overflow:hidden; border:1px solid rgba(255,255,255,.07); }
+.lb-img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .4s ease; background:#080910; }
+.lb-img.active { opacity:1; }
+.lb-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:10; width:44px; height:44px; border-radius:50%; background:rgba(8,9,16,.8); border:1px solid rgba(255,255,255,.12); color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .25s; backdrop-filter:blur(8px); }
+.lb-arrow:hover { border-color:var(--ember); background:rgba(255,78,26,.12); }
+.lb-arrow svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; }
+.lb-prev { left:14px; }
+.lb-next { right:14px; }
+/* Thumbnails strip */
+.lb-thumbs { display:flex; gap:8px; overflow-x:auto; padding:4px 2px; scrollbar-width:thin; scrollbar-color:rgba(255,78,26,.3) transparent; }
+.lb-thumbs::-webkit-scrollbar { height:4px; }
+.lb-thumbs::-webkit-scrollbar-track { background:transparent; }
+.lb-thumbs::-webkit-scrollbar-thumb { background:rgba(255,78,26,.3); border-radius:2px; }
+.lb-thumb { flex-shrink:0; width:80px; height:56px; border-radius:4px; overflow:hidden; border:2px solid transparent; cursor:pointer; transition:border-color .22s, opacity .22s; opacity:.5; }
+.lb-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.lb-thumb.active { border-color:var(--ember); opacity:1; }
+.lb-thumb:hover { opacity:.85; }
+</style>
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <div class="lightbox-header">
+      <div id="lightbox-name" class="lightbox-title"></div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="lightbox-counter"><span id="lb-cur">1</span> / <span id="lb-total">1</span></span>
+        <button class="lightbox-close" onclick="closeLightbox()">[ CLOSE × ]</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <!-- images injected by JS -->
+      <button class="lb-arrow lb-prev" id="lb-prev" onclick="lbGo(lbCurrent-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="lb-arrow lb-next" id="lb-next" onclick="lbGo(lbCurrent+1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div class="lb-thumbs" id="lb-thumbs"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════
+   GALLERY LOGIC
+═══════════════════ */
+document.querySelectorAll('[data-gallery]').forEach(gallery => {
+  const slides = gallery.querySelectorAll('.gallery-slide');
+  const dots   = gallery.querySelectorAll('.gallery-dot');
+  const count  = gallery.querySelector('.cur-slide');
+  let current  = 0;
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (idx + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    if (count) count.textContent = current + 1;
+  }
+
+  gallery.querySelector('.gallery-prev').addEventListener('click', () => goTo(current - 1));
+  gallery.querySelector('.gallery-next').addEventListener('click', () => goTo(current + 1));
+  dots.forEach(dot => dot.addEventListener('click', () => goTo(parseInt(dot.dataset.idx))));
+
+  // Auto-advance
+  const galleryId = parseInt(gallery.dataset.gallery) || 0;
+  setInterval(() => goTo(current + 1), 5000 + galleryId * 700);
+});
+
+/* ═══════════════════
+   FILTER BAR
+═══════════════════ */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.property-card').forEach(card => {
+      const status = card.dataset.status;
+      const show = filter === 'all' || status === filter ||
+                   (filter === 'available' && (status === 'available' || status === 'forsale'));
+      if (show) {
+        card.style.display = '';
+        setTimeout(() => card.style.opacity = '', 10);
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+/* ═══════════════════
+   SCROLL REVEAL
+═══════════════════ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.property-card, .philo-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.08) + 's';
+  revealObserver.observe(el);
+});
+
+/* ═══════════════════
+   COUNTER ANIMATION
+═══════════════════ */
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.target);
+    let start = 0;
+    const duration = 1400;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      el.textContent = Math.floor(progress * target);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + (el.id === 'stat-acres' ? '' : '');
+    };
+    requestAnimationFrame(step);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+/* ═══════════════════
+   MAP CARD HIGHLIGHT
+═══════════════════ */
+document.querySelectorAll('.map-card').forEach(card => {
+  card.addEventListener('click', function() {
+    document.querySelectorAll('.map-card').forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+/* ═══════════════════
+   LIGHTBOX
+═══════════════════ */
+const PROPERTY_IMAGES = {
+  '1009 W La Pointe Ave': Array.from({length:13}, (_,i) =>
+    `Assets/1009 W La Pointe Ave, Mission, TX 78573/${i+1}.webp`
+  ),
+  '905 W Carmel Ave': Array.from({length:6}, (_,i) =>
+    `Assets/905 W Carmel Ave, Pharr, TX 78577/${i+1}.jpg`
+  ),
+  '905 W Carmel Ave — Airbnb Unit': Array.from({length:10}, (_,i) =>
+    `Assets/realestate/${i+1}.avif`
+  )
+};
+
+let lbImages = [];
+let lbCurrent = 0;
+
+function openLightbox(name) {
+  document.getElementById('lightbox-name').textContent = name;
+  const imgs = PROPERTY_IMAGES[name] || [];
+  lbImages = imgs;
+  lbCurrent = 0;
+
+  const stage = document.getElementById('lb-stage');
+  const thumbs = document.getElementById('lb-thumbs');
+
+  // Remove old images/thumbs (keep arrows)
+  stage.querySelectorAll('.lb-img').forEach(el => el.remove());
+  thumbs.innerHTML = '';
+
+  if (imgs.length === 0) {
+    // Fallback: no images
+    const msg = document.createElement('div');
+    msg.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Space Mono,monospace;font-size:.7rem;color:rgba(240,238,248,.3);letter-spacing:.18em;text-transform:uppercase;';
+    msg.textContent = 'No images available';
+    stage.appendChild(msg);
+    document.getElementById('lb-cur').textContent = '0';
+    document.getElementById('lb-total').textContent = '0';
+    document.getElementById('lightbox').classList.add('open');
+    return;
+  }
+
+  imgs.forEach((src, i) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `${name} — Photo ${i+1}`;
+    img.className = 'lb-img' + (i === 0 ? ' active' : '');
+    stage.insertBefore(img, stage.querySelector('.lb-prev'));
+
+    const thumb = document.createElement('button');
+    thumb.className = 'lb-thumb' + (i === 0 ? ' active' : '');
+    thumb.innerHTML = `<img src="${src}" alt="thumb ${i+1}">`;
+    thumb.onclick = () => lbGo(i);
+    thumbs.appendChild(thumb);
+  });
+
+  document.getElementById('lb-cur').textContent = 1;
+  document.getElementById('lb-total').textContent = imgs.length;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function lbGo(idx) {
+  if (!lbImages.length) return;
+  const stage = document.getElementById('lb-stage');
+  const thumbs = document.getElementById('lb-thumbs');
+  const allImgs = stage.querySelectorAll('.lb-img');
+  const allThumbs = thumbs.querySelectorAll('.lb-thumb');
+
+  allImgs[lbCurrent].classList.remove('active');
+  allThumbs[lbCurrent].classList.remove('active');
+  lbCurrent = ((idx % lbImages.length) + lbImages.length) % lbImages.length;
+  allImgs[lbCurrent].classList.add('active');
+  allThumbs[lbCurrent].classList.add('active');
+  allThumbs[lbCurrent].scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  document.getElementById('lb-cur').textContent = lbCurrent + 1;
+}
+
+function closeLightbox() {
+  document.body.style.overflow = '';
+}
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') lbGo(lbCurrent + 1);
+  if (e.key === 'ArrowLeft') lbGo(lbCurrent - 1);
+});
+</script>
+</body>
+</html>

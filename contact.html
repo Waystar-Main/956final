@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — 956 MARS</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://956mars.com/contact.html">
+<meta property="og:title" content="Contact — 956 MARS">
+<meta property="og:description" content="Get in touch with Manny Martinez Jr. — Real Estate, Insurance, Digital Assets. McAllen, TX · Rio Grande Valley.">
+<meta property="og:image" content="https://res.cloudinary.com/dgjpxvdr5/image/upload/v1779323010/956MAINLOGO_bpdy2f.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="twitter:url" content="https://956mars.com/">
+<meta name="twitter:image" content="https://res.cloudinary.com/dgjpxvdr5/image/upload/v1779323010/956MAINLOGO_bpdy2f.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#080910;
+  --bg2:#0D0E14;
+  --bg3:#12141C;
+  --surface:#0F1018;
+  --surface2:#161820;
+  --border:rgba(255,255,255,.055);
+  --border-md:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.16);
+  --ink:#F0EEF8;
+  --ink-muted:rgba(240,238,248,.78);
+  --ink-dim:rgba(240,238,248,.45);
+  --ember:#FF4E1A;
+  --ember-glow:rgba(255,78,26,.25);
+  --ember-light:rgba(255,78,26,.08);
+  --gold:#E8A020;
+  --gold-glow:rgba(232,160,32,.2);
+  --plasma:#3A80FF;
+  --plasma-glow:rgba(58,128,255,.18);
+  --mars-red:#B83214;
+  --green:#22c55e;
+  --grid-line:rgba(255,255,255,.028);
+}
+
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6;}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 56px;
+  background:rgba(8,9,16,.9);
+  backdrop-filter:blur(28px) saturate(1.5);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.15rem;letter-spacing:.06em;color:var(--ink);text-decoration:none;}
+.nav-logo span{background:linear-gradient(115deg,var(--ember),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;transition:color .25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ember);}
+.nav-cta{background:linear-gradient(135deg,var(--ember),#FF6A3A)!important;color:#fff!important;padding:9px 22px;border-radius:3px;font-family:'Orbitron',monospace;font-size:.54rem!important;letter-spacing:.15em!important;transition:box-shadow .3s,transform .2s;}
+.nav-cta:hover{box-shadow:0 4px 28px var(--ember-glow);transform:translateY(-1px);}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:300;position:relative;}
+.nav-ham span{display:block;width:22px;height:1.5px;background:var(--ink-dim);transition:transform .3s ease, opacity .3s ease, background .25s;}
+.nav-ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);background:var(--ink);}
+.nav-ham.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.nav-ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);background:var(--ink);}
+
+.nav-mobile{
+  display:none;
+  position:fixed;top:0;left:0;right:0;bottom:0;z-index:250;
+  background:rgba(8,9,16,.97);
+  backdrop-filter:blur(28px) saturate(1.5);
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease;
+}
+.nav-mobile.open{opacity:1;pointer-events:all;}
+.nav-mobile-links{list-style:none;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 32px;}
+.nav-mobile-links li{width:100%;text-align:center;border-bottom:1px solid var(--border);opacity:0;transform:translateY(16px);transition:opacity .3s ease,transform .3s ease;}
+.nav-mobile.open .nav-mobile-links li{opacity:1;transform:translateY(0);}
+.nav-mobile.open .nav-mobile-links li:nth-child(1){transition-delay:.05s;}
+.nav-mobile.open .nav-mobile-links li:nth-child(2){transition-delay:.1s;}
+.nav-mobile.open .nav-mobile-links li:nth-child(3){transition-delay:.15s;}
+.nav-mobile.open .nav-mobile-links li:nth-child(4){transition-delay:.2s;}
+.nav-mobile.open .nav-mobile-links li:nth-child(5){transition-delay:.25s;}
+.nav-mobile.open .nav-mobile-links li:nth-child(6){transition-delay:.3s;}
+.nav-mobile-links a{
+  display:block;padding:22px 0;
+  font-family:'Orbitron',monospace;font-size:.9rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-muted);text-decoration:none;transition:color .2s;
+}
+.nav-mobile-links a:hover{color:var(--ember);}
+.nav-mobile-cta{
+  background:linear-gradient(135deg,var(--ember),#FF6A3A)!important;
+  color:#fff!important;
+  padding:18px 0!important;
+  margin-top:8px;
+  border-radius:3px;
+  width:100%;
+  font-family:'Orbitron',monospace;
+  font-size:.8rem!important;
+  letter-spacing:.2em!important;
+}
+.nav-mobile-logo{
+  font-family:'Orbitron',monospace;font-weight:900;font-size:1.5rem;letter-spacing:.06em;
+  color:var(--ink);margin-bottom:48px;
+}
+.nav-mobile-logo span{background:linear-gradient(115deg,var(--ember),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* ── PAGE WRAPPER ── */
+.page-wrap{
+  max-width:1320px;margin:0 auto;
+  padding:140px 56px 100px;
+}
+
+/* ── PAGE HEADER ── */
+.page-header{margin-bottom:72px;}
+.page-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 16px 6px 8px;
+  border:1px solid rgba(255,78,26,.3);border-radius:3px;
+  background:rgba(255,78,26,.06);
+  margin-bottom:24px;
+}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember);animation:pulseDot 1.8s ease-in-out infinite;}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 6px var(--ember)}50%{box-shadow:0 0 14px var(--ember),0 0 24px rgba(255,78,26,.4)}}
+.eyebrow-text{font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.22em;color:rgba(255,78,26,.9);text-transform:uppercase;}
+.page-title{
+  font-family:'Orbitron',monospace;font-weight:900;
+  font-size:clamp(2.4rem,4.5vw,4rem);
+  line-height:1.05;letter-spacing:-.01em;
+  margin-bottom:16px;
+}
+.page-title .accent{
+  background:linear-gradient(115deg,var(--ember) 0%,var(--gold) 60%,#FFD580 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.page-sub{font-size:1.05rem;color:var(--ink-muted);max-width:560px;line-height:1.75;}
+
+/* ── CONTACT GRID ── */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 480px;
+  gap:56px;
+  align-items:start;
+}
+
+/* ── FORM ── */
+.form-card{
+  background:var(--surface);
+  border:1px solid var(--border-md);
+  border-radius:6px;
+  padding:48px;
+}
+.form-title{
+  font-family:'Orbitron',monospace;font-weight:700;font-size:1rem;
+  letter-spacing:.06em;color:var(--ink);margin-bottom:6px;
+}
+.form-sub{font-size:.88rem;color:var(--ink-dim);margin-bottom:36px;line-height:1.6;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.field-label{
+  font-family:'Space Mono',monospace;font-size:.52rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);
+}
+.field-required{color:var(--ember);}
+.field input,
+.field select,
+.field textarea{
+  background:var(--bg2);
+  border:1px solid var(--border-md);
+  border-radius:3px;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  font-size:.95rem;
+  padding:12px 16px;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+  width:100%;
+}
+.field input::placeholder,
+.field textarea::placeholder{color:var(--ink-dim);}
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color:rgba(255,78,26,.45);
+  box-shadow:0 0 0 3px rgba(255,78,26,.08);
+}
+.field select{appearance:none;cursor:pointer;}
+.field select option{background:var(--bg2);color:var(--ink);}
+.field textarea{resize:vertical;min-height:130px;line-height:1.6;}
+
+.field-error{font-size:.78rem;color:#ff6b6b;display:none;}
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea{border-color:#ff6b6b;}
+.field.has-error .field-error{display:block;}
+
+.consent-row{
+  display:flex;align-items:flex-start;gap:12px;
+  margin-bottom:28px;
+  padding:16px;
+  background:var(--ember-light);
+  border:1px solid rgba(255,78,26,.12);
+  border-radius:3px;
+}
+.consent-row input[type=checkbox]{
+  width:16px;height:16px;min-width:16px;
+  margin-top:3px;accent-color:var(--ember);cursor:pointer;
+}
+.consent-text{font-size:.82rem;color:var(--ink-dim);line-height:1.55;}
+
+.btn-submit{
+  width:100%;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--ember),#FF6A3A);
+  color:#fff;padding:16px 32px;border-radius:3px;
+  font-family:'Orbitron',monospace;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  transition:box-shadow .3s,transform .2s;
+}
+.btn-submit:hover:not(:disabled){box-shadow:0 6px 36px var(--ember-glow),0 0 0 1px rgba(255,78,26,.4);transform:translateY(-2px);}
+.btn-submit:disabled{opacity:.55;cursor:not-allowed;transform:none;}
+
+/* Spinner */
+.spinner{
+  width:16px;height:16px;
+  border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:none;
+}
+.btn-submit.loading .spinner{display:block;}
+.btn-submit.loading .btn-label{display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Success state */
+.form-success{
+  display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:48px 32px;
+  gap:16px;
+}
+.form-success.show{display:flex;}
+.success-icon{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin-bottom:8px;
+}
+.success-title{font-family:'Orbitron',monospace;font-weight:700;font-size:1.1rem;letter-spacing:.04em;color:var(--ink);}
+.success-sub{font-size:.92rem;color:var(--ink-muted);line-height:1.65;max-width:320px;}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:24px;}
+
+.info-card{
+  background:var(--surface);
+  border:1px solid var(--border-md);
+  border-radius:6px;
+  padding:32px;
+}
+.info-card-label{
+  font-family:'Space Mono',monospace;font-size:.46rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ember);margin-bottom:20px;
+}
+
+.contact-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.contact-item:last-child{border-bottom:none;padding-bottom:0;}
+.contact-item:first-of-type{padding-top:0;}
+.contact-icon{
+  width:36px;height:36px;min-width:36px;
+  border-radius:3px;background:var(--ember-light);
+  border:1px solid rgba(255,78,26,.15);
+  display:flex;align-items:center;justify-content:center;
+  margin-top:2px;
+}
+.contact-icon svg{width:15px;height:15px;stroke:var(--ember);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.contact-detail{display:flex;flex-direction:column;gap:3px;}
+.contact-detail-label{font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);}
+.contact-detail-val{font-size:.95rem;color:var(--ink);}
+.contact-detail-val a{color:var(--ink);text-decoration:none;transition:color .2s;}
+.contact-detail-val a:hover{color:var(--ember);}
+.contact-detail-sub{font-size:.8rem;color:var(--ink-dim);}
+
+/* Manny card */
+.manny-card{
+  background:linear-gradient(135deg,var(--bg3),var(--surface2));
+  border:1px solid var(--border-md);
+  border-radius:6px;
+  padding:32px;
+  position:relative;overflow:hidden;
+}
+.manny-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,78,26,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.manny-card-label{
+  font-family:'Space Mono',monospace;font-size:.46rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ember);margin-bottom:20px;
+}
+.manny-card-name{font-family:'Orbitron',monospace;font-weight:700;font-size:1.1rem;letter-spacing:.04em;color:var(--ink);margin-bottom:4px;}
+.manny-card-role{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;}
+.manny-card-desc{font-size:.88rem;color:var(--ink-muted);line-height:1.65;margin-bottom:24px;}
+
+.services-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.service-chip{
+  font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:5px 12px;border-radius:3px;
+  background:var(--ember-light);border:1px solid rgba(255,78,26,.18);
+  color:rgba(255,78,26,.9);
+}
+.service-chip.gold{background:rgba(232,160,32,.08);border-color:rgba(232,160,32,.2);color:rgba(232,160,32,.9);}
+.service-chip.plasma{background:rgba(58,128,255,.08);border-color:rgba(58,128,255,.2);color:rgba(58,128,255,.9);}
+
+.manny-cta-row{display:flex;gap:12px;}
+.manny-cta-phone{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--ember),#FF6A3A);
+  color:#fff;padding:12px 16px;border-radius:3px;
+  font-family:'Orbitron',monospace;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:box-shadow .3s,transform .2s;
+}
+.manny-cta-phone:hover{box-shadow:0 4px 24px var(--ember-glow);transform:translateY(-1px);}
+.manny-cta-phone svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.manny-cta-email{
+  display:flex;align-items:center;justify-content:center;
+  padding:12px 16px;border-radius:3px;
+  border:1px solid var(--border-md);color:var(--ink-muted);
+  text-decoration:none;transition:color .25s,border-color .25s;
+}
+.manny-cta-email:hover{color:var(--ink);border-color:var(--border-strong);}
+.manny-cta-email svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* Hours card */
+.hours-grid{display:flex;flex-direction:column;gap:0;}
+.hours-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--border);
+  font-size:.88rem;
+}
+.hours-row:last-child{border-bottom:none;}
+.hours-day{color:var(--ink-muted);}
+.hours-time{color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:.78rem;}
+.hours-closed{color:var(--ink-dim);}
+
+/* Companies strip */
+.companies-strip{
+  background:var(--surface);
+  border:1px solid var(--border-md);
+  border-radius:6px;padding:24px 32px;
+}
+.companies-strip-label{
+  font-family:'Space Mono',monospace;font-size:.46rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ember);margin-bottom:16px;
+}
+.companies-list{display:flex;flex-direction:column;gap:10px;}
+.company-item{display:flex;align-items:center;gap:10px;}
+.company-dot{width:5px;height:5px;border-radius:50%;background:var(--ember);box-shadow:0 0 5px var(--ember);}
+.company-name{font-size:.88rem;color:var(--ink-muted);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:60px 56px 40px;
+  margin-top:80px;
+}
+.footer-grid{
+  max-width:1320px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;
+  padding-bottom:48px;border-bottom:1px solid var(--border);
+  margin-bottom:32px;
+}
+.footer-brand-name{font-family:'Orbitron',monospace;font-weight:900;font-size:1.2rem;letter-spacing:.06em;margin-bottom:12px;}
+.footer-brand-name span{background:linear-gradient(115deg,var(--ember),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.footer-brand-desc{font-size:.88rem;color:var(--ink-dim);line-height:1.7;max-width:280px;}
+.footer-col-title{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);margin-bottom:16px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:.88rem;color:var(--ink-dim);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--ink);}
+.footer-bottom{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.14em;color:var(--ink-dim);text-transform:uppercase;}
+.footer-tagline{font-family:'Orbitron',monospace;font-size:.5rem;letter-spacing:.14em;color:rgba(255,78,26,.5);text-transform:uppercase;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .contact-grid{grid-template-columns:1fr;}
+  .sidebar{order:-1;}
+  .manny-card{display:none;}/* hide on tablet — shown in main column */
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:768px){
+  .nav{padding:16px 24px;}
+  .nav-links{display:none;}
+  .nav-ham{display:flex;}
+  .nav-mobile{display:flex;}
+  .page-wrap{padding:110px 24px 80px;}
+  .form-card{padding:28px 24px;}
+  .form-row{grid-template-columns:1fr;}
+  .info-card{padding:24px 20px;}
+  .manny-card{padding:24px 20px;display:block;}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px;}
+  footer{padding:40px 24px 32px;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://956mars.com/contact.html",
+      "url": "https://956mars.com/contact.html",
+      "name": "Contact — 956 MARS",
+      "description": "Get in touch with Manny Martinez Jr. — Real Estate, Insurance, Digital Assets. McAllen, TX · Rio Grande Valley.",
+      "isPartOf": { "@id": "https://956mars.com/#website" },
+      "about": { "@id": "https://956mars.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://956mars.com/contact.html#manny",
+      "name": "Manny Martinez Jr.",
+      "jobTitle": "CEO & Founder",
+      "telephone": "+1-956-367-2273",
+      "email": "manny@956mars.com",
+      "worksFor": { "@id": "https://956mars.com/#organization" },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "McAllen",
+        "addressRegion": "TX",
+        "postalCode": "78504",
+        "addressCountry": "US"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">956<span>MARS</span></a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="realestate.html">Real Estate</a></li>
+    <li><a href="digitalassets.html">Digital Assets</a></li>
+    <li><a href="insurance.html">Insurance</a></li>
+    <li><a href="merch.html">Merch</a></li>
+    <li><a href="contact.html" class="nav-cta active">Contact</a></li>
+  </ul>
+  <div class="nav-ham" id="navHam">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-logo">956<span>MARS</span></div>
+  <ul class="nav-mobile-links">
+    <li><a href="about.html" onclick="closeMobileNav()">About Manny</a></li>
+    <li><a href="realestate.html" onclick="closeMobileNav()">Real Estate</a></li>
+    <li><a href="digitalassets.html" onclick="closeMobileNav()">Digital Assets</a></li>
+    <li><a href="insurance.html" onclick="closeMobileNav()">Insurance</a></li>
+    <li><a href="merch.html" onclick="closeMobileNav()">Merch</a></li>
+    <li><a href="contact.html" class="nav-mobile-cta" onclick="closeMobileNav()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- MAIN -->
+<main class="page-wrap">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-eyebrow">
+      <span class="eyebrow-dot"></span>
+      <span class="eyebrow-text">Get In Touch</span>
+    </div>
+    <h1 class="page-title">Let's <span class="accent">Connect</span></h1>
+    <p class="page-sub">Whether you're buying a home, exploring life insurance, or ready to build wealth with digital assets — Manny is ready to talk. From the Rio Grande Valley to wherever your goals take you.</p>
+  </div>
+
+  <!-- CONTACT GRID -->
+  <div class="contact-grid">
+
+    <!-- FORM COLUMN -->
+    <div>
+      <div class="form-card">
+        <div id="formBody">
+          <div class="form-title">Send a Message</div>
+          <p class="form-sub">Fill out the form and Manny will get back to you within 24 hours — usually same day.</p>
+
+          <div class="form-row">
+            <div class="field" id="field-firstName">
+              <label class="field-label" for="firstName">First Name <span class="field-required">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="Manny" autocomplete="given-name">
+              <span class="field-error">Please enter your first name.</span>
+            </div>
+            <div class="field" id="field-lastName">
+              <label class="field-label" for="lastName">Last Name <span class="field-required">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="Martinez" autocomplete="family-name">
+              <span class="field-error">Please enter your last name.</span>
+            </div>
+          </div>
+
+          <div class="field" id="field-email">
+            <label class="field-label" for="email">Email Address <span class="field-required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email">
+            <span class="field-error">Please enter a valid email.</span>
+          </div>
+
+          <div class="field" id="field-phone">
+            <label class="field-label" for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(956) 000-0000" autocomplete="tel">
+          </div>
+
+          <div class="field" id="field-service">
+            <label class="field-label" for="service">I'm Interested In <span class="field-required">*</span></label>
+            <select id="service" name="service">
+              <option value="" disabled selected>Select a service…</option>
+              <option value="Real Estate">Real Estate — Buy / Invest</option>
+              <option value="Life Insurance">Life Insurance</option>
+              <option value="Health & HMO">Health &amp; HMO</option>
+              <option value="Annuities & Retirement">Annuities &amp; Retirement Planning</option>
+              <option value="Digital Assets / XRP">Digital Assets / XRP</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+            <span class="field-error">Please select a service.</span>
+          </div>
+
+          <div class="field" id="field-message">
+            <label class="field-label" for="message">Message <span class="field-required">*</span></label>
+            <textarea id="message" name="message" placeholder="Tell Manny what you're working on or what questions you have…"></textarea>
+            <span class="field-error">Please enter a message.</span>
+          </div>
+
+          <div class="consent-row">
+            <input type="checkbox" id="consent" name="consent">
+            <label class="consent-text" for="consent">
+              I agree to be contacted by 956 MARS regarding my inquiry. My information will not be sold or shared with third parties. 956MARS is not a registered investment advisor — consult a licensed financial professional before making investment decisions.
+            </label>
+          </div>
+
+          <button class="btn-submit" id="submitBtn" type="button" onclick="handleSubmit()">
+            <span class="spinner" id="spinner"></span>
+            <span class="btn-label">Send Message →</span>
+          </button>
+
+          <p id="formError" style="margin-top:14px;font-size:.82rem;color:#ff6b6b;display:none;text-align:center;"></p>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">🚀</div>
+          <div class="success-title">Message Received!</div>
+          <p class="success-sub">Thanks for reaching out. Manny will be in touch within 24 hours — usually the same day.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR COLUMN -->
+    <div class="sidebar">
+
+      <!-- Manny card -->
+      <div class="manny-card">
+        <div class="manny-card-label">Your Contact</div>
+        <div class="manny-card-name">Manny Martinez Jr.</div>
+        <div class="manny-card-role">CEO · Visionary · Investor · Educator · RGV Native</div>
+        <p class="manny-card-desc">From scooping ice cream in Harlingen to commanding over $200M in yearly sales and leading teams of 500 — Manny is the Valley's most launch-ready entrepreneur.</p>
+        <div class="services-chips">
+          <span class="service-chip">Real Estate</span>
+          <span class="service-chip gold">Digital Assets</span>
+          <span class="service-chip plasma">Life Insurance</span>
+          <span class="service-chip">XRP · ISO 20022</span>
+        </div>
+        <div class="manny-cta-row">
+          <a href="tel:9563672273" class="manny-cta-phone">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            Call Now
+          </a>
+          <a href="mailto:manny@956mars.com" class="manny-cta-email" title="Email Manny">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Direct Contact -->
+      <div class="info-card">
+        <div class="info-card-label">Direct Contact</div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Phone</span>
+            <span class="contact-detail-val"><a href="tel:9563672273">956-367-2273</a></span>
+            <span class="contact-detail-sub">Call or text anytime</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Email — Manny</span>
+            <span class="contact-detail-val"><a href="mailto:manny@956mars.com">manny@956mars.com</a></span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Email — General</span>
+            <span class="contact-detail-val"><a href="mailto:info@956mars.com">info@956mars.com</a></span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Location</span>
+            <span class="contact-detail-val">McAllen, TX 78504</span>
+            <span class="contact-detail-sub">Rio Grande Valley, Texas · Serving RGV &amp; Nationwide</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hours -->
+      <div class="info-card">
+        <div class="info-card-label">Availability</div>
+        <div class="hours-grid">
+          <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10:00 AM – 4:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time hours-closed">By Appointment</span></div>
+        </div>
+      </div>
+
+      <!-- Companies -->
+      <div class="companies-strip">
+        <div class="companies-strip-label">956 MARS Companies</div>
+        <div class="companies-list">
+          <div class="company-item"><span class="company-dot"></span><span class="company-name">956Mars Group LLC</span></div>
+          <div class="company-item"><span class="company-dot"></span><span class="company-name">956Mars Financial Solutions</span></div>
+          <div class="company-item"><span class="company-dot"></span><span class="company-name">Digital Assets Division</span></div>
+        </div>
+      </div>
+
+    </div><!-- /sidebar -->
+  </div><!-- /contact-grid -->
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">956<span>MARS</span></div>
+      <p class="footer-brand-desc">From the Rio Grande Valley to the stars. Real Estate · Insurance · Digital Assets — building the next generation of wealth from the 956.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="about.html">About Manny</a></li>
+        <li><a href="realestate.html">Real Estate</a></li>
+        <li><a href="digitalassets.html">Digital Assets</a></li>
+        <li><a href="insurance.html">Insurance</a></li>
+        <li><a href="merch.html">Merch</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="realestate.html">Buy a Home</a></li>
+        <li><a href="insurance.html">Life Insurance</a></li>
+        <li><a href="insurance.html">Retirement Planning</a></li>
+        <li><a href="digitalassets.html">XRP &amp; Web3</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:9563672273">956-367-2273</a></li>
+        <li><a href="mailto:manny@956mars.com">manny@956mars.com</a></li>
+        <li><a href="mailto:info@956mars.com">info@956mars.com</a></li>
+      </ul>
+      <br>
+      <div class="footer-col-title">Companies</div>
+      <ul class="footer-links">
+        <li><a href="#">956Mars Group LLC</a></li>
+        <li><a href="#">956Mars Financial Solutions</a></li>
+        <li><a href="#">Digital Assets Division</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 956MARS. All Rights Reserved.</div>
+    <div class="footer-tagline">From 956 to Mars — the future launches from right here.</div>
+  </div>
+  <div style="border-top:1px solid var(--border);padding-top:20px;margin-top:20px;max-width:1320px;margin-left:auto;margin-right:auto;">
+    <p style="font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.1em;color:rgba(240,238,248,.25);line-height:1.7;text-align:center;">
+      956MARS is not a registered investment advisor. Cryptocurrency prices are for informational purposes only and do not constitute financial advice. Consult a licensed financial professional before making investment decisions. Real estate services provided through licensed agents where applicable.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ══ MOBILE NAV ══ */
+const navHam = document.getElementById('navHam');
+const navMobile = document.getElementById('navMobile');
+function closeMobileNav(){
+  navHam.classList.remove('open');
+  navMobile.classList.remove('open');
+  document.body.style.overflow='';
+}
+navHam.addEventListener('click',()=>{
+  const isOpen = navHam.classList.toggle('open');
+  navMobile.classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+navMobile.addEventListener('click',(e)=>{ if(e.target===navMobile) closeMobileNav(); });
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeMobileNav(); });
+
+/* ══ FORM ══ */
+// ──────────────────────────────────────────────────────────────────────
+// CONFIGURATION — replace these two values before going live:
+//   SHEET_URL  → your Google Apps Script Web App URL
+//               (Publish > Deploy as web app > Current web app URL)
+// ──────────────────────────────────────────────────────────────────────
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbz7o5BnbUL2GctQbK3algGdwmxbjFhLgNZNOJ9jfmzuYxaeIAda7fbfIsKb7dLB3FPIng/exec';
+
+function getVal(id){ return document.getElementById(id).value.trim(); }
+
+function validate(){
+  let ok = true;
+  const fields = [
+    { id:'firstName', check: v => v.length > 0,    errId:'field-firstName' },
+    { id:'lastName',  check: v => v.length > 0,    errId:'field-lastName'  },
+    { id:'email',     check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), errId:'field-email' },
+    { id:'service',   check: v => v.length > 0,    errId:'field-service'   },
+    { id:'message',   check: v => v.length > 0,    errId:'field-message'   },
+  ];
+  fields.forEach(f => {
+    const el = document.getElementById(f.errId);
+    const val = getVal(f.id);
+    if(!f.check(val)){
+      el.classList.add('has-error');
+      ok = false;
+    } else {
+      el.classList.remove('has-error');
+    }
+  });
+  return ok;
+}
+
+async function handleSubmit(){
+  if(!validate()) return;
+
+  const consent = document.getElementById('consent').checked;
+  if(!consent){
+    document.getElementById('formError').style.display='block';
+    document.getElementById('formError').textContent='Please confirm your consent to be contacted.';
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  const errEl = document.getElementById('formError');
+  errEl.style.display='none';
+  btn.disabled = true;
+  btn.classList.add('loading');
+
+  const payload = {
+    firstName: getVal('firstName'),
+    lastName:  getVal('lastName'),
+    email:     getVal('email'),
+    phone:     getVal('phone'),
+    service:   getVal('service'),
+    message:   getVal('message'),
+    submittedAt: new Date().toLocaleString('en-US', {timeZone:'America/Chicago'}),
+    source: 'contact.html'
+  };
+
+  try {
+    const res = await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',   // Apps Script web apps require no-cors
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    // no-cors responses are opaque — assume success if no exception thrown
+    document.getElementById('formBody').style.display='none';
+    document.getElementById('formSuccess').classList.add('show');
+  } catch(err) {
+    btn.disabled=false;
+    btn.classList.remove('loading');
+    errEl.style.display='block';
+    errEl.textContent='Something went wrong. Please call us directly at 956-367-2273 or email manny@956mars.com.';
+  }
+}
+
+// Live validation on blur
+['firstName','lastName','email','service','message'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('blur', ()=>{
+    const fieldEl = document.getElementById('field-'+id);
+    const rules = {
+      firstName: v=>v.length>0,
+      lastName:  v=>v.length>0,
+      email:     v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+      service:   v=>v.length>0,
+      message:   v=>v.length>0
+    };
+    if(rules[id] && !rules[id](el.value.trim())){
+      fieldEl.classList.add('has-error');
+    } else {
+      fieldEl.classList.remove('has-error');
+    }
+  });
+});
+</script>
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  GOOGLE APPS SCRIPT SETUP
+  ═══════════════════════════════════════════════════════════════════
+  1. Open Google Sheets → Extensions → Apps Script
+  2. Paste the script below into Code.gs
+  3. Deploy as Web App: Execute as "Me", access "Anyone"
+  4. Copy the Web App URL into SHEET_URL above
+
+  function doPost(e) {
+    try {
+      var data = JSON.parse(e.postData.contents);
+      var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+      // Add header row if sheet is empty
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow([
+          'Timestamp','First Name','Last Name','Email','Phone',
+          'Service','Message','Submitted At','Source'
+        ]);
+      }
+
+      sheet.appendRow([
+        new Date(),
+        data.firstName || '',
+        data.lastName  || '',
+        data.email     || '',
+        data.phone     || '',
+        data.service   || '',
+        data.message   || '',
+        data.submittedAt || '',
+        data.source    || ''
+      ]);
+
+      // Send email notification
+      MailApp.sendEmail({
+        to: 'manny@956mars.com',
+        subject: '🚀 New 956 MARS Contact: ' + data.firstName + ' ' + data.lastName + ' — ' + data.service,
+        htmlBody:
+          '<h2 style="font-family:sans-serif;color:#FF4E1A;">New Contact Form Submission</h2>' +
+          '<table style="font-family:sans-serif;border-collapse:collapse;width:100%;max-width:520px;">' +
+          '<tr><td style="padding:8px 12px;font-weight:bold;background:#f5f5f5;border:1px solid #ddd;">Name</td><td style="padding:8px 12px;border:1px solid #ddd;">' + data.firstName + ' ' + data.lastName + '</td></tr>' +
+          '<tr><td style="padding:8px 12px;font-weight:bold;background:#f5f5f5;border:1px solid #ddd;">Email</td><td style="padding:8px 12px;border:1px solid #ddd;"><a href="mailto:' + data.email + '">' + data.email + '</a></td></tr>' +
+          '<tr><td style="padding:8px 12px;font-weight:bold;background:#f5f5f5;border:1px solid #ddd;">Phone</td><td style="padding:8px 12px;border:1px solid #ddd;">' + (data.phone || 'Not provided') + '</td></tr>' +
+          '<tr><td style="padding:8px 12px;font-weight:bold;background:#f5f5f5;border:1px solid #ddd;">Service</td><td style="padding:8px 12px;border:1px solid #ddd;">' + data.service + '</td></tr>' +
+          '<tr><td style="padding:8px 12px;font-weight:bold;background:#f5f5f5;border:1px solid #ddd;">Message</td><td style="padding:8px 12px;border:1px solid #ddd;">' + data.message + '</td></tr>' +
+          '<tr><td style="padding:8px 12px;font-weight:bold;background:#f5f5f5;border:1px solid #ddd;">Submitted At</td><td style="padding:8px 12px;border:1px solid #ddd;">' + data.submittedAt + '</td></tr>' +
+          '</table>' +
+          '<p style="font-family:sans-serif;color:#888;font-size:12px;margin-top:16px;">Sent from 956mars.com/contact.html</p>'
+      });
+
+      return ContentService.createTextOutput(
+        JSON.stringify({ status: 'success' })
+      ).setMimeType(ContentService.MimeType.JSON);
+
+    } catch(err) {
+      return ContentService.createTextOutput(
+        JSON.stringify({ status: 'error', message: err.toString() })
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  ═══════════════════════════════════════════════════════════════════
+-->
+</body>
+</html>

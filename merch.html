@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>956 MARS — Merch Drop</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="956 MARS Merch">
+<meta property="og:description" content="Wear the mission. 956 MARS official gear.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#080910;--bg2:#0D0E14;--bg3:#12141C;
+  --surface:#0F1018;--surface2:#161820;
+  --border:rgba(255,255,255,.055);--border-md:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.16);
+  --ink:#F0EEF8;--ink-muted:rgba(240,238,248,.78);--ink-dim:rgba(240,238,248,.45);
+  --ember:#FF4E1A;--ember-glow:rgba(255,78,26,.25);--ember-light:rgba(255,78,26,.08);
+  --gold:#E8A020;--gold-glow:rgba(232,160,32,.2);
+  --plasma:#3A80FF;--plasma-glow:rgba(58,128,255,.18);
+  --mars-red:#B83214;--green:#22c55e;--grid-line:rgba(255,255,255,.028);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6;}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 56px;background:rgba(8,9,16,.9);backdrop-filter:blur(28px) saturate(1.5);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.15rem;letter-spacing:.06em;color:var(--ink);text-decoration:none;}
+.nav-logo span{background:linear-gradient(115deg,var(--ember),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;transition:color .25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ember);}
+.nav-cta{background:linear-gradient(135deg,var(--ember),#FF6A3A)!important;color:#fff!important;padding:9px 22px;border-radius:3px;font-family:'Orbitron',monospace;font-size:.54rem!important;letter-spacing:.15em!important;transition:box-shadow .3s,transform .2s;}
+.nav-cta:hover{box-shadow:0 4px 28px var(--ember-glow);transform:translateY(-1px);}
+.nav-cart-btn{position:relative;display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border-md);color:var(--ink-muted);padding:9px 18px;border-radius:3px;font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+.nav-cart-btn:hover{border-color:var(--ember);color:var(--ink);}
+.cart-badge{position:absolute;top:-6px;right:-6px;width:18px;height:18px;background:var(--ember);border-radius:50%;font-family:'Orbitron',monospace;font-size:.5rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;display:none;}
+.cart-badge.visible{display:flex;}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:300;position:relative;}
+.nav-ham span{display:block;width:22px;height:1.5px;background:var(--ink-dim);transition:transform .3s ease,opacity .3s ease,background .25s;}
+.nav-ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);background:var(--ink);}
+.nav-ham.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.nav-ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);background:var(--ink);}
+
+/* ── TICKER ── */
+.ticker-bar{position:relative;z-index:10;margin-top:65px;background:var(--bg3);height:36px;overflow:hidden;border-bottom:1px solid var(--border);}
+.ticker-track{display:flex;gap:0;animation:tickScroll 30s linear infinite;white-space:nowrap;height:100%;align-items:center;}
+@keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 28px;border-right:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.06em;flex-shrink:0;}
+.t-sym{color:var(--ink-dim);text-transform:uppercase;}
+.t-val{color:var(--ink);font-weight:600;}
+.t-up{color:var(--green);}
+.t-dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:28vh;display:flex;align-items:center;overflow:hidden;background:var(--bg);padding-top:0;}
+.stars-wrap{position:absolute;inset:0;z-index:0;}
+canvas#stars{position:absolute;inset:0;width:100%;height:100%;}
+.grid-overlay{position:absolute;inset:-10%;z-index:1;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:60px 60px;}
+.grid-fade{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 75% 80% at 50% 50%,transparent 20%,rgba(8,9,16,.65) 70%,var(--bg) 100%);}
+.glow-orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:1;}
+.glow-orb-1{width:700px;height:700px;background:radial-gradient(circle,rgba(255,78,26,.08) 0%,transparent 70%);top:-150px;left:-100px;animation:orbDrift 14s ease-in-out infinite alternate;}
+.glow-orb-2{width:500px;height:500px;background:radial-gradient(circle,rgba(232,160,32,.06) 0%,transparent 70%);bottom:-100px;right:0;animation:orbDrift 18s ease-in-out 4s infinite alternate-reverse;}
+@keyframes orbDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.12)}}
+.beam-h{position:absolute;left:0;width:200px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,78,26,.8),transparent);filter:blur(.5px);pointer-events:none;z-index:3;}
+.beam-h:nth-child(1){top:30%;animation:bH 5s cubic-bezier(.4,0,.6,1) 0s infinite;}
+.beam-h:nth-child(2){top:60%;animation:bH 5s cubic-bezier(.4,0,.6,1) 2s infinite;}
+@keyframes bH{0%{transform:translateX(-200px);opacity:0}5%{opacity:1}95%{opacity:1}100%{transform:translateX(calc(100vw + 200px));opacity:0}}
+
+.hero-inner{position:relative;z-index:10;max-width:1320px;margin:0 auto;width:100%;padding:52px 56px 36px;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border:1px solid rgba(255,78,26,.3);border-radius:3px;background:rgba(255,78,26,.06);margin-bottom:16px;opacity:0;animation:fadeUp .7s ease forwards .1s;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember);animation:pulseDot 1.8s ease-in-out infinite;}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 6px var(--ember)}50%{box-shadow:0 0 14px var(--ember),0 0 24px rgba(255,78,26,.4)}}
+.badge-text{font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.22em;color:rgba(255,78,26,.9);text-transform:uppercase;}
+.hero-headline{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(1.8rem,3.5vw,3.2rem);line-height:1.0;letter-spacing:-.01em;opacity:0;animation:fadeUp .8s ease forwards .22s;margin-bottom:12px;}
+.hero-headline .line-accent{display:block;background:linear-gradient(115deg,var(--ember) 0%,var(--gold) 60%,#FFD580 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-headline .line-white{display:block;color:var(--ink);}
+.hero-sub{font-size:.9rem;color:var(--ink-muted);max-width:520px;margin:0 auto 0;opacity:0;animation:fadeUp .8s ease forwards .38s;line-height:1.65;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SHOP GRID ── */
+.shop-section{position:relative;z-index:10;max-width:1320px;margin:0 auto;padding:48px 56px 120px;}
+.shop-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px;}
+.shop-title{font-family:'Orbitron',monospace;font-weight:900;font-size:1.4rem;letter-spacing:.04em;}
+.shop-title span{color:var(--ember);}
+.shop-meta{font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);}
+
+/* Product card */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px;}
+.product-card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  cursor:pointer;
+  text-decoration:none;
+  display:block;
+}
+.product-card:hover{border-color:rgba(255,78,26,.4);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(255,78,26,.08);}
+.product-img-wrap{
+  position:relative;
+  aspect-ratio:1/1;
+  background:var(--bg3);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.product-img-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,78,26,.04),rgba(232,160,32,.04));z-index:1;}
+.product-img-placeholder{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  width:100%;height:100%;
+}
+/* Cap SVG illustration */
+.cap-illustration{width:240px;height:180px;transition:transform .4s ease;}
+.product-card:hover .cap-illustration{transform:rotate(-5deg) scale(1.05);}
+/* Cap PNG photo */
+.cap-photo{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s ease;position:relative;z-index:2;}
+.product-card:hover .cap-photo{transform:scale(1.05);}
+.product-badge{position:absolute;top:16px;left:16px;z-index:5;background:var(--ember);color:#fff;font-family:'Orbitron',monospace;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:2px;}
+.product-badge.new{background:linear-gradient(135deg,var(--ember),var(--gold));}
+.product-heat{position:absolute;top:16px;right:16px;z-index:5;display:flex;align-items:center;gap:5px;background:rgba(8,9,16,.8);border:1px solid var(--border-md);padding:5px 10px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:.5rem;color:var(--ink-dim);}
+.product-heat-dot{width:5px;height:5px;border-radius:50%;background:var(--ember);box-shadow:0 0 6px var(--ember);animation:pulseDot 1.5s ease-in-out infinite;}
+
+.product-info{padding:24px;}
+.product-name{font-family:'Orbitron',monospace;font-weight:700;font-size:.95rem;letter-spacing:.04em;margin-bottom:6px;color:var(--ink);}
+.product-desc{font-size:.875rem;color:var(--ink-dim);margin-bottom:20px;line-height:1.6;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-family:'Orbitron',monospace;font-weight:900;font-size:1.3rem;color:var(--ink);}
+.product-price span{color:var(--ember);}
+.btn-add{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--ember),#FF6A3A);color:#fff;padding:10px 22px;border-radius:3px;font-family:'Orbitron',monospace;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;transition:box-shadow .3s,transform .2s;text-decoration:none;}
+.btn-add:hover{box-shadow:0 4px 28px var(--ember-glow);transform:translateY(-1px);}
+.btn-view{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink-muted);padding:10px 22px;border-radius:3px;font-family:'Orbitron',monospace;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--border-md);cursor:pointer;transition:all .25s;text-decoration:none;}
+.btn-view:hover{border-color:var(--border-strong);color:var(--ink);}
+
+/* Marquee */
+.marquee-strip{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;background:var(--bg3);margin:0;}
+.marquee-track{display:flex;gap:0;animation:marqueeScroll 20s linear infinite;white-space:nowrap;align-items:center;}
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{display:inline-flex;align-items:center;gap:10px;padding:0 32px;font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);flex-shrink:0;}
+.marquee-sep{color:var(--ember);font-size:.7rem;}
+
+/* ── CART SIDEBAR ── */
+.cart-overlay{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s;}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:401;background:var(--bg2);border-left:1px solid var(--border-md);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);}
+.cart-overlay.open .cart-panel{transform:translateX(0);}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:24px 28px;border-bottom:1px solid var(--border);}
+.cart-head-title{font-family:'Orbitron',monospace;font-weight:700;font-size:.9rem;letter-spacing:.08em;}
+.cart-head-title span{color:var(--ember);}
+.cart-close{background:none;border:1px solid var(--border-md);color:var(--ink-dim);width:36px;height:36px;border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.cart-close:hover{border-color:var(--ember);color:var(--ink);}
+.cart-items{flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:16px;}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;color:var(--ink-dim);text-align:center;}
+.cart-empty-icon{width:60px;height:60px;border:1px solid var(--border-md);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:.5;}
+.cart-empty p{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;}
+.cart-item{display:flex;gap:16px;align-items:flex-start;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:4px;}
+.cart-item-img{width:72px;height:72px;background:var(--bg3);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border);}
+.cart-item-info{flex:1;}
+.cart-item-name{font-family:'Orbitron',monospace;font-size:.72rem;letter-spacing:.04em;margin-bottom:4px;}
+.cart-item-variant{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.12em;color:var(--ink-dim);margin-bottom:12px;text-transform:uppercase;}
+.cart-item-row{display:flex;align-items:center;justify-content:space-between;}
+.cart-item-price{font-family:'Orbitron',monospace;font-weight:700;font-size:.88rem;color:var(--ember);}
+.qty-ctrl{display:flex;align-items:center;gap:8px;}
+.qty-btn{background:var(--bg3);border:1px solid var(--border-md);color:var(--ink-muted);width:28px;height:28px;border-radius:2px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Orbitron',monospace;}
+.qty-btn:hover{border-color:var(--ember);color:var(--ink);}
+.qty-num{font-family:'IBM Plex Mono',monospace;font-size:.75rem;min-width:20px;text-align:center;}
+.cart-remove{background:none;border:none;color:var(--ink-dim);cursor:pointer;font-size:.7rem;font-family:'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;padding:0;}
+.cart-remove:hover{color:var(--ember);}
+.cart-footer{padding:24px 28px;border-top:1px solid var(--border);}
+.cart-subtotal{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.cart-subtotal-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);}
+.cart-subtotal-val{font-family:'Orbitron',monospace;font-weight:900;font-size:1.4rem;}
+.cart-subtotal-val span{color:var(--ember);}
+.btn-checkout{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,var(--ember),#FF6A3A);color:#fff;padding:16px 24px;border-radius:3px;font-family:'Orbitron',monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:box-shadow .3s,transform .2s;text-decoration:none;}
+.btn-checkout:hover{box-shadow:0 6px 36px var(--ember-glow);transform:translateY(-1px);}
+.cart-secure{text-align:center;margin-top:12px;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.12em;color:var(--ink-dim);text-transform:uppercase;}
+.cart-secure span{color:var(--green);}
+
+/* ── FOOTER ── */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:64px 0 0;}
+.footer-inner{max-width:1320px;margin:0 auto;padding:0 56px 56px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;}
+.footer-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.5rem;letter-spacing:.06em;margin-bottom:12px;}
+.footer-logo span{background:linear-gradient(115deg,var(--ember),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.footer-desc{font-size:.875rem;color:var(--ink-dim);line-height:1.75;max-width:280px;}
+.footer-col-title{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:16px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-links a{font-size:.875rem;color:var(--ink-muted);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--ember);}
+.footer-bottom{border-top:1px solid var(--border);padding:20px 56px;display:flex;align-items:center;justify-content:space-between;max-width:100%;}
+.footer-copy{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.14em;color:var(--ink-dim);}
+.footer-tagline{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.14em;color:rgba(255,78,26,.5);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav{padding:16px 24px;}
+  .nav-links{display:none;}
+  .nav-ham{display:flex;}
+  .hero-inner{padding:48px 24px 28px;}
+  .shop-section{padding:36px 24px 80px;}
+  .shop-header{flex-direction:column;align-items:flex-start;gap:8px;}
+  .footer-inner{grid-template-columns:1fr;gap:32px;padding:0 24px 40px;}
+  .footer-bottom{padding:16px 24px;flex-direction:column;gap:8px;text-align:center;}
+}
+
+/* Toast notification */
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);z-index:500;background:var(--surface2);border:1px solid rgba(255,78,26,.4);border-radius:4px;padding:14px 24px;display:flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember);}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Store",
+      "@id": "https://956mars.com/merch.html#store",
+      "name": "956 MARS Merch",
+      "url": "https://956mars.com/merch.html",
+      "telephone": "+1-956-367-2273",
+      "email": "info@956mars.com",
+      "description": "Official 956 MARS merchandise. Rep the Rio Grande Valley and the 956 MARS mission.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "McAllen",
+        "addressRegion": "TX",
+        "postalCode": "78504",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://956mars.com/merch.html",
+      "url": "https://956mars.com/merch.html",
+      "name": "956 MARS — Merch Drop",
+      "description": "Official 956 MARS merchandise. Wear the mission. Rep the Rio Grande Valley.",
+      "isPartOf": { "@id": "https://956mars.com/#website" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">956<span>MARS</span></a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="realestate.html">Real Estate</a></li>
+    <li><a href="digitalassets.html">Digital Assets</a></li>
+    <li><a href="insurance.html">Insurance</a></li>
+    <li><a href="merch.html" class="active">Merch</a></li>
+    <li>
+      <button class="nav-cart-btn" onclick="openCart()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Cart
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="nav-ham" id="navHam">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars-wrap"><canvas id="stars"></canvas></div>
+  <div class="grid-overlay"></div>
+  <div class="grid-fade"></div>
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="beam-h"></div>
+  <div class="beam-h"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      <span class="badge-text">Official Drop — 2025</span>
+    </div>
+    <h1 class="hero-headline">
+      <span class="line-white">Wear the</span>
+      <span class="line-accent">Mission</span>
+    </h1>
+    <p class="hero-sub">From the Rio Grande Valley to the stars — 956 MARS official gear. Limited drops, built for those who move different.</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- SHOP -->
+<section class="shop-section">
+  <div class="shop-header">
+    <h2 class="shop-title"><span>01</span> — Current Drop</h2>
+    <div class="shop-meta">1 Product · Live Now</div>
+  </div>
+
+  <div class="product-grid">
+    <!-- 956 Mars Cap -->
+    <a href="cap.html" class="product-card">
+      <div class="product-img-wrap">
+        <span class="product-badge new">New Drop</span>
+        <div class="product-heat">
+          <div class="product-heat-dot"></div>
+          Trending
+        </div>
+        <div class="product-img-placeholder">
+          <!-- Cap PNG Image -->
+          <img src="assets/cap1.png" alt="956 Mars Branded Cap" class="cap-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <svg class="cap-illustration" viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+            <!-- Shadow -->
+            <ellipse cx="120" cy="168" rx="80" ry="8" fill="rgba(0,0,0,0.4)"/>
+            <!-- Cap body -->
+            <path d="M28 110 Q120 62 212 110" fill="#1A0A06" stroke="rgba(255,78,26,0.3)" stroke-width="1.5"/>
+            <path d="M28 110 Q120 145 212 110 L212 125 Q120 160 28 125 Z" fill="#1A0A06" stroke="rgba(255,78,26,0.2)" stroke-width="1"/>
+            <!-- Crown panels -->
+            <path d="M120 68 L80 110 L120 110 Z" fill="#200C05" stroke="rgba(255,78,26,0.15)" stroke-width=".8"/>
+            <path d="M120 68 L160 110 L120 110 Z" fill="#1A0A06" stroke="rgba(255,78,26,0.15)" stroke-width=".8"/>
+            <path d="M80 110 L40 110 L60 88 L80 70 Z" fill="#220D06" stroke="rgba(255,78,26,0.12)" stroke-width=".8"/>
+            <path d="M160 110 L200 110 L180 88 L160 70 Z" fill="#1A0A06" stroke="rgba(255,78,26,0.12)" stroke-width=".8"/>
+            <!-- Brim -->
+            <path d="M28 110 Q120 95 212 110 L220 118 Q120 104 20 118 Z" fill="#150806" stroke="rgba(255,78,26,0.35)" stroke-width="1.2"/>
+            <!-- Brim underside highlight -->
+            <path d="M30 116 Q120 102 210 116" stroke="rgba(255,78,26,0.15)" stroke-width=".8" fill="none"/>
+            <!-- Logo on front -->
+            <g transform="translate(95,82)">
+              <!-- 956 text area -->
+              <rect x="-18" y="-12" width="46" height="28" rx="2" fill="rgba(255,78,26,0.12)" stroke="rgba(255,78,26,0.5)" stroke-width="1"/>
+              <text x="5" y="5" font-family="monospace" font-weight="900" font-size="11" fill="url(#capGrad)" text-anchor="middle">956</text>
+              <text x="5" y="14" font-family="monospace" font-weight="700" font-size="6" fill="rgba(232,160,32,0.9)" text-anchor="middle" letter-spacing="2">MARS</text>
+            </g>
+            <!-- Sweatband line -->
+            <path d="M40 122 Q120 132 200 122" stroke="rgba(255,78,26,0.2)" stroke-width="1" fill="none" stroke-dasharray="3,4"/>
+            <!-- Adjustable strap back -->
+            <rect x="100" y="130" width="40" height="12" rx="2" fill="#120605" stroke="rgba(255,78,26,0.25)" stroke-width=".8"/>
+            <rect x="114" y="133" width="12" height="6" rx="1" fill="rgba(255,78,26,0.3)" stroke="rgba(255,78,26,0.5)" stroke-width=".6"/>
+            <!-- Glow effect on logo -->
+            <circle cx="120" cy="90" r="30" fill="url(#logoGlow)" opacity="0.4"/>
+            <defs>
+              <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF4E1A"/>
+                <stop offset="100%" stop-color="#E8A020"/>
+              </linearGradient>
+              <radialGradient id="logoGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF4E1A" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#FF4E1A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">956 Mars Branded Cap</div>
+        <p class="product-desc">Rep the Valley. Wear the mission. Premium structured cap — embroidered 956 MARS logo, adjustable snapback, one size fits all.</p>
+        <div class="product-footer">
+          <div class="product-price">$<span>34</span>.99</div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn-add" onclick="addToCart(event)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="handleOverlayClick(event)">
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+      <div class="cart-head-title">Your <span>Cart</span></div>
+      <button class="cart-close" onclick="closeCart()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </div>
+        <p>Your cart is empty.<br>Add something cosmic.</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <div class="cart-subtotal-label">Subtotal</div>
+        <div class="cart-subtotal-val">$<span id="cartTotal">0.00</span></div>
+      </div>
+      <a href="https://buy.stripe.com/00w5kCbvv3BY3d40pk67S02" id="checkoutBtn" class="btn-checkout" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Checkout with Stripe
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <div class="cart-secure"><span>🔒</span> Secured by Stripe · SSL Encrypted</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toastMsg">Added to cart</span>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">956<span>MARS</span></div>
+      <p class="footer-desc">From the Rio Grande Valley to the stars. Real estate, digital assets, and financial protection — built on faith, family, and relentless service.</p>
+      <br>
+      <p style="font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.14em;color:rgba(255,78,26,.6);text-transform:uppercase;">McAllen, TX 78504 · RGV, Texas</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="about.html">About Manny</a></li>
+        <li><a href="realestate.html">Real Estate</a></li>
+        <li><a href="digitalassets.html">Digital Assets</a></li>
+        <li><a href="insurance.html">Insurance</a></li>
+        <li><a href="merch.html">Merch</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="realestate.html">Buy a Home</a></li>
+        <li><a href="insurance.html">Life Insurance</a></li>
+        <li><a href="insurance.html">Retirement Planning</a></li>
+        <li><a href="digitalassets.html">XRP & Web3</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:9563672273">956-367-2273</a></li>
+        <li><a href="mailto:info@956mars.com">info@956mars.com</a></li>
+      </ul>
+      <br>
+      <div class="footer-col-title">Companies</div>
+      <ul class="footer-links">
+        <li><a href="#">956Mars Group LLC</a></li>
+        <li><a href="#">956Mars Financial Solutions</a></li>
+        <li><a href="#">Digital Assets Division</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 956MARS. All Rights Reserved.</div>
+    <div class="footer-tagline">From 956 to Mars — the future launches from right here.</div>
+  </div>
+</footer>
+
+<script>
+/* ── STARFIELD ── */
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let stars=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;initStars();}
+function initStars(){stars=[];const n=Math.floor(canvas.width*canvas.height/3500);for(let i=0;i<n;i++){stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.1+.2,a:Math.random(),da:Math.random()*.004+.001,speed:Math.random()*.07+.01});}}
+function drawStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(s=>{s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;s.y+=s.speed;if(s.y>canvas.height){s.y=0;s.x=Math.random()*canvas.width;}ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(240,238,248,${s.a*0.7})`;ctx.fill();});requestAnimationFrame(drawStars);}
+resize();drawStars();window.addEventListener('resize',resize);
+
+/* ── TICKER — Live CoinLore data ── */
+const track=document.getElementById('tickerTrack');
+const STATIC_ITEMS=[{sym:'956MARS',val:'Merch',chg:'LIVE'},{sym:'ISO 20022',val:'Active',chg:'Live'},{sym:'RGV',val:'956 Strong',chg:'↑'}];
+
+function fmtPrice(p){
+  if(p>=1000)return Number(p).toLocaleString('en-US',{maximumFractionDigits:0});
+  if(p>=1)return Number(p).toFixed(2);
+  return Number(p).toFixed(4);
+}
+function fmtChg(c){
+  const n=parseFloat(c);
+  return (n>=0?'+':'')+n.toFixed(2)+'%';
+}
+
+function buildTicker(items){
+  const all=[...items,...STATIC_ITEMS,...items,...STATIC_ITEMS];
+  track.innerHTML=all.map(i=>`<div class="ticker-item"><span class="t-dot" style="background:${i.neg?'#ef4444':'var(--green)'};box-shadow:0 0 5px ${i.neg?'#ef4444':'var(--green)'}"></span><span class="t-sym">${i.sym}</span><span class="t-val">${i.val}</span><span class="${i.neg?'t-down':'t-up'}" style="${i.neg?'color:#ef4444':''}">${i.chg}</span></div>`).join('');
+}
+
+// IDs: BTC=90, ETH=80, XRP=58, SOL=48543
+async function loadTicker(){
+  try{
+    const r=await fetch('https://api.coinlore.net/api/ticker/?id=90,80,58');
+    const data=await r.json();
+    const items=data.map(c=>({
+      sym:c.symbol,
+      val:'$'+fmtPrice(c.price_usd),
+      chg:fmtChg(c.percent_change_24h),
+      neg:parseFloat(c.percent_change_24h)<0
+    }));
+    buildTicker(items);
+  }catch(e){
+    // fallback to static if API fails
+    buildTicker([{sym:'BTC',val:'--',chg:'--'},{sym:'ETH',val:'--',chg:'--'},{sym:'XRP',val:'--',chg:'--'}]);
+  }
+}
+loadTicker();
+setInterval(loadTicker,60000);
+
+/* ── MARQUEE ── */
+const words=['956 MARS Merch','Official Drop','Wear the Mission','Rio Grande Valley','From 956 to Mars','Limited Edition','Structured Cap','Rep the Valley'];
+const mq=document.getElementById('marqueeTrack');
+const mItems=[...words,...words,...words,...words];
+mq.innerHTML=mItems.map(w=>`<span class="marquee-item">${w}<span class="marquee-sep">✦</span></span>`).join('');
+
+/* ── CART STATE ── */
+let cart=[];
+const PRICE=34.99;
+
+function updateBadge(){
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  const badge=document.getElementById('cartBadge');
+  badge.textContent=total;
+  badge.classList.toggle('visible',total>0);
+}
+
+function updateCartUI(){
+  const itemsEl=document.getElementById('cartItems');
+  const emptyEl=document.getElementById('cartEmpty');
+  const totalEl=document.getElementById('cartTotal');
+  if(cart.length===0){
+    itemsEl.innerHTML='';
+    itemsEl.appendChild(emptyEl);
+    totalEl.textContent='0.00';
+    return;
+  }
+  let total=0;
+  const html=cart.map((item,idx)=>{
+    total+=item.price*item.qty;
+    return `
+    <div class="cart-item">
+      <div class="cart-item-img">
+        <svg width="40" height="30" viewBox="0 0 240 180" fill="none">
+          <path d="M28 110 Q120 62 212 110 Q120 145 28 110Z" fill="#1A0A06"/>
+          <text x="120" y="98" font-family="monospace" font-weight="900" font-size="28" fill="#FF4E1A" text-anchor="middle">956</text>
+        </svg>
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-variant">One Size · Snapback</div>
+        <div class="cart-item-row">
+          <div class="cart-item-price">$${(item.price*item.qty).toFixed(2)}</div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+          </div>
+        </div>
+        <button class="cart-remove" onclick="removeItem(${idx})">Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+  itemsEl.innerHTML=html;
+  totalEl.textContent=total.toFixed(2);
+}
+
+function addToCart(e){
+  e.preventDefault();e.stopPropagation();
+  const existing=cart.find(i=>i.id==='cap-956');
+  if(existing){existing.qty++;}
+  else{cart.push({id:'cap-956',name:'956 Mars Branded Cap',price:PRICE,qty:1});}
+  updateBadge();updateCartUI();
+  showToast('Cap added to cart ✦');
+  openCart();
+}
+
+function changeQty(idx,delta){
+  cart[idx].qty+=delta;
+  if(cart[idx].qty<=0)cart.splice(idx,1);
+  updateBadge();updateCartUI();
+}
+
+function removeItem(idx){
+  cart.splice(idx,1);
+  updateBadge();updateCartUI();
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function handleOverlayClick(e){
+  if(e.target===document.getElementById('cartOverlay'))closeCart();
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ── HAM ── */
+const navHam=document.getElementById('navHam');
+navHam.addEventListener('click',()=>navHam.classList.toggle('open'));
+</script>
+</body>
+</html>

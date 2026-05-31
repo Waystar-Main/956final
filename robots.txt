@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /assets/
+Allow: /assets/favicon.png
+
+Sitemap: https://956mars.com/sitemap.xml
